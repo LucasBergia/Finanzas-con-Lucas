@@ -111,7 +111,9 @@ CSS = '''<style id="fcl-marca">
 .fclh nav a.ig-pill .ig-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);display:flex;align-items:center;justify-content:center}
 .fclh nav a.ig-pill .ig-icon svg{width:15px;height:15px}
 .fclh .ig-label{display:flex;flex-direction:column;line-height:1.15}.fclh .ig-label small{font-weight:500;font-size:12px;color:#A9B6DA}
-@media (max-width:560px){.fclh-word small,.fclh .ig-label,.fclh nav a.fclh-todas{display:none}.fclh nav a.ig-pill{padding:5px}}
+.fclh nav a.fclh-todas{background:#1730F5;color:#FFFFFF}.fclh nav a.fclh-todas:hover{background:#2440FF}.fclh .t-corta{display:none}
+@media (max-width:560px){.fclh-word small,.fclh .ig-label,.fclh .t-larga{display:none}.fclh .t-corta{display:inline}.fclh nav a.ig-pill{padding:5px}.fclh-word{font-size:15px}.fclh-in{gap:8px;padding:10px 14px}}
+.fcl-todas{margin:34px 0 0}.fcl-todas h2{font:800 22px/1.2 'Bricolage Grotesque',sans-serif;margin:0 0 4px;color:var(--text,#0B1030)}.fcl-todas>p{margin:0 0 14px;font-size:14px;color:var(--muted,var(--text-muted,#4B5680))}.fcl-todas-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media (max-width:860px){.fcl-todas-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.fcl-todas-g{grid-template-columns:1fr}}.fcl-todas-g a{display:flex;align-items:center;gap:11px;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid var(--border,#D3DCF7);background:var(--surface,#FFFFFF);color:var(--text,#0B1030);text-decoration:none;font:700 14px/1.3 'Manrope',sans-serif}.fcl-todas-g a:hover{border-color:#1730F5}.fcl-todas-g a[aria-current=page]{border-color:#1730F5;box-shadow:inset 0 0 0 1px #1730F5}.fcl-todas-g a small{display:block;font-weight:500;font-size:12px;color:var(--muted,var(--text-muted,#4B5680))}.fcl-todas-g .ic{width:36px;height:36px;border-radius:9px;background:#1730F5;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .fcl-hero{margin:6px 0 22px}
 .fcl-hero .volver{display:inline-flex;align-items:center;min-height:44px;font:700 13px 'Manrope',sans-serif;color:var(--accent,#1730F5);text-decoration:none}
 .fcl-hero h1{font:800 30px/1.15 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
@@ -142,11 +144,16 @@ CSS = '''<style id="fcl-marca">
 </style>'''
 
 def header(raiz, actual):
-    todas = '' if actual == '' else f'<a class="fclh-todas" href="{raiz}">Todas las herramientas</a>'
+    todas = '' if actual == '' else f'<a class="fclh-todas" href="{raiz}" aria-label="Todas las herramientas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="t-larga">Todas las herramientas</span><span class="t-corta">Todas</span></a>'
     return (f'<header class="fclh"><div class="fclh-in"><a class="fclh-brand" href="{raiz}" aria-label="Finanzas con Lucas, inicio">'
             f'<span class="fclh-mark">{MARK(25)}</span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas para mejorar tus finanzas</small></span></a>'
             f'<nav aria-label="Principal">{todas}<a class="ig-pill" href="{IG}" target="_blank" rel="noopener noreferrer"><span class="ig-icon">{IG_SVG}</span>'
             f'<span class="ig-label">Seguime<small>@LucasBergia.Fin</small></span></a></nav></div></header>')
+
+def todas(raiz, actual):
+    """Todas las herramientas, al pie de cada una (como en el inicio)."""
+    ls = ''.join(f'<a href="{raiz}{c}/"' + (' aria-current="page"' if c == actual else '') + f'><span class="ic">{icono(APPS[c]["icono"], 20)}</span><span>{APPS[c]["titulo"]}' + ('<small>Estás acá</small>' if c == actual else '') + '</span></a>' for c in ORDEN)
+    return f'<nav class="fcl-todas" aria-labelledby="fcl-todas-h"><h2 id="fcl-todas-h">Todas las herramientas</h2><p>Herramientas para mejorar tus finanzas, creadas por Lucas.</p><div class="fcl-todas-g">{ls}</div></nav>\n'
 
 def footer(raiz):
     return (f'<footer class="fclf"><div class="fclf-in"><div class="fclf-brand"><span class="fclh-mark">{MARK(25)}</span><div><b>Finanzas con Lucas</b><span>Finanzas personales con números reales<br>@LucasBergia.Fin en Instagram</span></div></div>'
@@ -187,6 +194,8 @@ def aplicar(carpeta, a):
     # pie (el viejo footer, la barra azul fija de cuotas y el pie de marca anterior)
     s = re.sub(r'<div class="footer-cta">.*?</div>\s*</div>', '', s, count=1, flags=re.S)
     s = re.sub(r'\n?<footer[^>]*>.*?</footer>', '', s, flags=re.S)  # también el salto que se agrega al insertarlo
+    s = re.sub(r'<nav class="fcl-todas".*?</nav>\n?', '', s, flags=re.S)
+    if carpeta: s = s.replace('</main>', todas(raiz, carpeta) + '</main>', 1)
     s = s.replace('</main>', '</main>\n' + footer(raiz), 1)
     # Bianca pregunta, antes del bloque de contacto
     s = re.sub(r'<section class="fclb[^"]*".*?</section>\n?', '', s, flags=re.S)  # también el salto que se agrega al insertarla
@@ -202,10 +211,12 @@ def aplicar(carpeta, a):
             x = APPS[c]; m = viejas.get(c); desc = x.get('card') or (re.search(r'<p>(.*?)</p>', m.group(0), re.S).group(1) if m else x['desc'])
             return (f'<a class="tool-card" href="./{c}/">\n        <div class="tool-icon">{icono(x["icono"])}</div>\n        <div class="tool-info">\n          <h3>{x["titulo"]}</h3>\n          <p>{desc}</p>\n        </div>\n        <div class="tool-arrow">→</div>\n      </a>')
         cards = re.findall(r'<a class="tool-card".*?</a>', s, re.S)
-        # G7: las tres primeras van destacadas; el resto, bajo "Más herramientas"
-        bloque = ('\n      '.join(tarjeta(c) for c in ORDEN[:3]) + '\n      <h2 class="tl-h">Más herramientas</h2><div class="tool-list tool-mas">\n      '
-                  + '\n      '.join(tarjeta(c) for c in ORDEN[3:]))
-        if 'class="tool-list tool-mas"' not in s: bloque += '\n      </div>'  # la primera vez se agrega el cierre; después ya está después de la última tarjeta
+        # Todas las herramientas juntas en una sola grilla, del mismo tamaño (antes: tres destacadas y el resto aparte)
+        if 'class="tool-list tool-mas"' in s:
+            s = s.replace('<h2 class="tl-h">Más herramientas</h2><div class="tool-list tool-mas">', '', 1)
+            s = s.replace('<div class="tool-arrow">→</div>\n      </a>\n      </div>\n    </div>', '<div class="tool-arrow">→</div>\n      </a>\n    </div>', 1)
+            cards = re.findall(r'<a class="tool-card".*?</a>', s, re.S)
+        bloque = '\n      '.join(tarjeta(c) for c in ORDEN)
         s = s.replace('<div class="tool-list">', '<div class="tool-list tool-dest">', 1)
         ini = s.index(cards[0]); fin = s.index(cards[-1]) + len(cards[-1])
         s = s[:ini] + bloque + s[fin:]
