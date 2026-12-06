@@ -2,8 +2,23 @@ import segno, io, urllib.parse, re
 NUM = '5493624689882'
 MSG = {'inv': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento sobre inversiones.',
        'gas': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me ayudes a ordenar mis gastos y mis presupuestos.',
-       'gen': 'Hola Lucas, estuve usando las herramientas de Finanzas con Lucas y quiero que me brindes asesoramiento.'}
-TXT = {'inv': 'Escribime por WhatsApp y vemos cómo ordenar tus inversiones.', 'gas': 'Escribime por WhatsApp y vemos cómo ordenar tus gastos y tu presupuesto.', 'gen': 'Escribime por WhatsApp y lo vemos con tus números.'}
+       'gen': 'Hola Lucas, estuve usando las herramientas de Finanzas con Lucas y quiero que me brindes asesoramiento.',
+       # Un tema por app: el mensaje del QR y el que se usa si la página todavía no armó el suyo con el resultado
+       'cuotas': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento para decidir cómo pagar una compra.',
+       'deuda': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento para salir de la deuda de la tarjeta.',
+       'ahorro': 'Hola Lucas, estuve usando la aplicación {app} y necesito aprender a invertir.',
+       'prestamo': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento para elegir un préstamo.',
+       'sueldo': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento sobre qué hacer con mi aguinaldo.',
+       'alquiler': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento para organizar el pago del alquiler.',
+       'mono': 'Hola Lucas, estuve usando la aplicación {app} y quiero que me brindes asesoramiento sobre mi monotributo y mis ahorros.'}
+TXT = {'inv': 'Escribime por WhatsApp y vemos cómo ordenar tus inversiones.', 'gas': 'Escribime por WhatsApp y vemos cómo ordenar tus gastos y tu presupuesto.', 'gen': 'Escribime por WhatsApp y lo vemos con tus números.',
+       'cuotas': 'Escribime por WhatsApp y vemos con tus números cómo pagar la compra.',
+       'deuda': 'Escribime por WhatsApp y armamos juntos el plan para salir de la deuda.',
+       'ahorro': '¿Querés aprender a invertir tus ahorros? Escribime por WhatsApp y te ayudo.',
+       'prestamo': 'Escribime por WhatsApp y comparamos juntos las ofertas de los bancos.',
+       'sueldo': 'Escribime por WhatsApp y vemos qué hacer con tu aguinaldo para que no pierda contra la inflación.',
+       'alquiler': 'Escribime por WhatsApp y vemos cómo organizar tu presupuesto para el próximo ajuste.',
+       'mono': 'Escribime por WhatsApp y ordenamos tus impuestos y tus ahorros.'}
 CSS_C = '''
 .fcl-contacto{margin-top:24px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#070B2E;border:1px solid #23307A;border-radius:16px;padding:22px;color:#FFFFFF}
 .fcl-contacto .fc-t{flex:1;min-width:230px}

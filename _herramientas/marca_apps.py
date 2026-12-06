@@ -2,10 +2,12 @@
 Se corre después de gen.py. Es idempotente: se puede correr varias veces.
   python3 marca_apps.py            -> aplica encabezado, pie, Bianca pregunta, metadatos para compartir
 """
-import re, sys, html
-sys.path.insert(0, '/home/claude/marca2'); sys.path.insert(0, '/home/claude/apps')
+import re, sys, html, os
+AQUI = os.path.dirname(os.path.abspath(__file__))  # carpeta _herramientas
+sys.path.insert(0, AQUI)
 from piezas import sello_bianca
-REPO = '/home/claude/finanzas-con-lucas'
+from contacto import bloque as contacto_bloque
+REPO = os.path.dirname(AQUI)  # carpeta del sitio
 URL = 'https://lucasbergia.github.io/Finanzas-con-Lucas/'
 WA = 'https://wa.me/5493624689882?text=' + 'Hola%20Lucas%2C%20estuve%20usando%20las%20herramientas%20de%20Finanzas%20con%20Lucas%20y%20quiero%20que%20me%20brindes%20asesoramiento.'
 IG = 'https://www.instagram.com/lucasbergia.fin/'
@@ -13,14 +15,14 @@ MARK = lambda s: f'<svg viewBox="0 0 100 100" width="{s}" height="{s}" aria-hidd
 IG_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.1" fill="white"/></svg>'
 
 APPS = {
- '': dict(titulo='Herramientas y calculadoras', og='Calculadoras para tomar mejores decisiones de plata',
-          desc='Calculadoras gratuitas de Finanzas con Lucas: cuotas o contado, pago mínimo de la tarjeta, meta de ahorro y préstamo a cuota fija o UVA.'),
- 'cuotas-vs-contado': dict(titulo='Efectivo vs. Cuotas', og='¿Cuotas o contado?', icono='cuotas',
+ '': dict(titulo='Herramientas para mejorar tus finanzas', og='Herramientas para mejorar tus finanzas, creadas por Lucas',
+          desc='Calculadoras gratis de Finanzas con Lucas: efectivo o cuotas, pago mínimo de la tarjeta, meta de ahorro, préstamo fijo o UVA, rendimiento contra inflación y dólar, alquiler, aguinaldo, monotributo y tus finanzas personales, con datos de INDEC y del Banco Central.'),
+ 'cuotas-vs-contado': dict(titulo='Efectivo o cuotas', og='¿Efectivo o cuotas?', icono='cuotas', card='Si sale más barato pagar en cuotas o de contado, con lo que rinde tu plata mientras pagás y la inflación.',
           desc='Calculá si te conviene pagar en cuotas o de contado, con lo que rinde tu plata y la inflación.',
           faq=[('¿Por qué pagar en cuotas puede salir más barato?', 'Porque mientras vas pagando, la plata que no usaste sigue rindiendo, y con inflación las últimas cuotas pesan menos que la primera. Si las cuotas no tienen recargo o el recargo es menor a lo que rinde tu plata, suelen convenir.'),
                ('¿Qué tasa tengo que poner?', 'La que te paga hoy el lugar donde dejarías la plata: tu billetera virtual, un fondo money market o un plazo fijo. La ves en la misma app, como TNA.'),
                ('¿Y si me hacen descuento por pagar de contado?', 'Cargá como precio de contado el precio con el descuento ya aplicado. Así la calculadora ve el recargo real de las cuotas y la comparación es justa.')]),
- 'pago-minimo-tarjeta': dict(titulo='Pago mínimo de la tarjeta', og='¿Cuánto te cuesta pagar el mínimo?', icono='tarjeta', card='Cuánto te cuesta pagar el mínimo, tu plan para salir de la deuda y si conviene refinanciar.',
+ 'pago-minimo-tarjeta': dict(titulo='Pago mínimo de la tarjeta', og='¿Cuánto te cuesta pagar el mínimo?', icono='tarjeta', card='Cuánto te cuesta pagar el mínimo, tu plan para salir de la deuda y si refinanciar sale más barato.',
           desc='Calculá cuánto te cuesta pagar el mínimo de la tarjeta, armá tu plan para salir de la deuda y compará con refinanciarla con un préstamo.',
           faq=[('Si pago el mínimo, ¿me cobran intereses?', 'Sí. El saldo que queda sin pagar genera intereses de financiación, y sobre esos intereses se cobra IVA. Por eso la deuda baja mucho más lento de lo que parece.'),
                ('Si tengo varias deudas, ¿cuál pago primero?', 'En general conviene pagar el mínimo en todas y poner todo lo que sobra en la que tiene la tasa más alta. Cuando se cancela, ese monto pasa a la siguiente. Con tus números lo ordenamos juntos.'),
@@ -30,7 +32,7 @@ APPS = {
           faq=[('¿Por qué la meta sube con la inflación?', 'Si lo que querés comprar tiene precio en pesos, ese precio sube con el tiempo. Ajustar la meta evita llegar al monto y descubrir que ya no alcanza.'),
                ('¿Qué rendimiento pongo?', 'Uno prudente: lo que paga hoy una cuenta remunerada o un fondo money market. Las tasas cambian, así que conviene revisar el plan cada pocos meses.'),
                ('¿Qué hago si un mes no llego a ahorrar?', 'Volvé a cargar lo que tenés ahorrado hoy y los meses que te quedan. La calculadora te dice el nuevo monto por mes.')]),
- 'prestamo-fijo-vs-uva': dict(titulo='Préstamo: cuota fija o UVA', og='¿Préstamo a cuota fija o UVA?', icono='prestamo',
+ 'prestamo-fijo-vs-uva': dict(titulo='Préstamo: cuota fija o UVA', og='¿Préstamo a cuota fija o UVA?', icono='prestamo', card='Cuál sale más barato según el CFT del banco y la inflación de INDEC.',
           desc='Compará un préstamo a cuota fija con uno UVA usando el CFT del banco y la inflación de INDEC.',
           faq=[('¿Qué es la UVA?', 'Es una unidad que publica el Banco Central y que sube todos los días siguiendo la inflación. En un préstamo UVA la deuda se mide en UVA, así que la cuota en pesos sube a medida que sube la inflación.'),
                ('¿Qué es el CFT y por qué lo pido?', 'Es el Costo Financiero Total: suma a la tasa el IVA, los seguros y las comisiones. El banco tiene que informarlo antes de que firmes y es el único número que sirve para comparar préstamos.'),
@@ -69,13 +71,13 @@ APPS.update({
    faq=[('¿ICL o IPC?', 'El que diga tu contrato. Desde fines de 2023 inquilino y propietario acuerdan libremente el índice y cada cuánto se ajusta.'),
         ('¿Qué es el ICL?', 'El Índice para Contratos de Locación que publica el Banco Central todos los días. Combina en partes iguales la inflación y la evolución de los salarios.'),
         ('¿Por qué el próximo ajuste es estimado?', 'Porque el índice del día del ajuste todavía no se publicó. La calculadora usa el último dato disponible y el número final se conoce ese día.')]),
- 'donde-dejar-la-plata': dict(titulo='Dónde dejar la plata', og='¿Dónde dejo la plata? Armá tu diagnóstico', icono='alcancia', card='Contá tu plazo y tu objetivo, mirá lo que paga hoy el mercado y pedí tu propuesta personalizada.',
-   desc='Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y armamos tu propuesta personalizada.',
-   faq=[('¿Por qué no me dicen directamente qué fondo elegir?', 'Porque la mejor opción depende de tu plazo, de cuánto riesgo aceptás, de los impuestos y de los costos de cada plataforma. La tasa más alta de hoy no siempre es la que más te conviene: eso se define mirando tu caso.'),
-        ('¿Qué pasa cuando pido la propuesta?', 'Se abre WhatsApp con tus respuestas ya escritas. Lo mandás, Lucas lo revisa y te responde con alternativas concretas para tu monto y tu plazo.'),
+ 'donde-dejar-la-plata': dict(titulo='Dónde dejar la plata', og='¿Dónde dejo la plata? Opciones y asesoramiento sin cargo', icono='alcancia', card='Mirá lo que paga hoy el mercado y algunas opciones que existen. Cada caso se revisa con un asesor, sin cargo.',
+   desc='Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y algunas opciones que existen. Cada caso se revisa con un asesor, y el asesoramiento es sin cargo.',
+   faq=[('¿Por qué no me dicen directamente dónde invertir?', 'Porque la mejor opción depende de tu plazo, de cuánto riesgo aceptás, de los impuestos y de los costos de cada plataforma. La tasa más alta de hoy no siempre es la mejor para vos: eso se define revisando tu caso con un asesor.'),
+        ('¿Qué pasa cuando pido asesoramiento?', 'Se abre WhatsApp con tus respuestas ya escritas. Lo mandás, Lucas lo revisa y te ayuda a entender qué opciones hay para tu monto y tu plazo. El asesoramiento es sin cargo.'),
         ('¿Qué es un fondo money market?', 'Un fondo que invierte en colocaciones muy cortas, como cuentas remuneradas, plazos fijos y cauciones. Se puede rescatar en el día y es el que usan muchas billeteras virtuales para que tu saldo rinda.')]),
  'monotributo': dict(titulo='Monotributo', og='¿Qué categoría de monotributo te toca?', icono='recibo', card='Tu categoría y cuota mensual con la tabla vigente de ARCA, y cuánto margen te queda.',
-   desc='Calculá tu categoría de monotributo y la cuota mensual con la tabla de ARCA vigente desde agosto de 2026.',
+   desc='Calculá tu categoría de monotributo y la cuota mensual con la tabla vigente de ARCA, que se actualiza sola.',
    faq=[('¿Qué facturación tengo que mirar?', 'La suma de lo que facturaste en los últimos 12 meses. ARCA la muestra en el Monitor de Facturación, dentro del servicio Monotributo.'),
         ('¿Cuándo me tengo que recategorizar?', 'Dos veces por año, en enero y en julio, con lo facturado en los 12 meses anteriores. Si seguís en la misma categoría no hace falta hacer nada.'),
         ('¿Qué pasa si me paso de la categoría K?', 'Quedás excluido del monotributo y tenés que pasar al régimen general (IVA y Ganancias). Conviene anticiparlo con tu contador.')]),
@@ -96,30 +98,29 @@ def icono(k, s=24): return f'<svg viewBox="0 0 24 24" width="{s}" height="{s}" f
 CSS = '''<style id="fcl-marca">
 .fclh{position:sticky;top:0;z-index:20;background:rgba(7,11,46,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #23307A;color:#FFFFFF}
 .fclh-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
-.fclh-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#FFFFFF}
+.fclh-brand{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;color:#FFFFFF}
 .fclh-mark{width:38px;height:38px;border-radius:10px;background:#1730F5;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .fclh-word{font:800 17px/1.05 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
 .fclh-word span{color:#6FA0FF;font-weight:500}
-.fclh-word small{display:block;font:700 10.5px/1.3 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#A9B6DA;margin-top:3px}
+.fclh-word small{display:block;font:600 12px/1.3 'Manrope',sans-serif;color:#A9B6DA;margin-top:3px}
 .fclh nav{display:flex;align-items:center;gap:6px}
-.fclh nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 12px;border-radius:10px;font:700 13px 'Manrope',sans-serif;color:#DCE6FF;text-decoration:none}
+.fclh nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-radius:10px;font:700 13px 'Manrope',sans-serif;color:#DCE6FF;text-decoration:none}
 .fclh nav a:hover{background:#101746;color:#FFFFFF}
 .fclh nav a[aria-current=page]{color:#FFFFFF;background:#101746}
 .fclh nav a.ig-pill{background:#101746;border:1px solid #23307A;padding:5px 12px 5px 5px}
 .fclh nav a.ig-pill .ig-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);display:flex;align-items:center;justify-content:center}
 .fclh nav a.ig-pill .ig-icon svg{width:15px;height:15px}
-.fclh .ig-label{display:flex;flex-direction:column;line-height:1.15}.fclh .ig-label small{font-weight:500;font-size:10.5px;color:#A9B6DA}
+.fclh .ig-label{display:flex;flex-direction:column;line-height:1.15}.fclh .ig-label small{font-weight:500;font-size:12px;color:#A9B6DA}
 @media (max-width:560px){.fclh-word small,.fclh .ig-label,.fclh nav a.fclh-todas{display:none}.fclh nav a.ig-pill{padding:5px}}
 .fcl-hero{margin:6px 0 22px}
 .fcl-hero .volver{display:inline-flex;align-items:center;min-height:44px;font:700 13px 'Manrope',sans-serif;color:var(--accent,#1730F5);text-decoration:none}
-.fcl-hero .eyebrow{font:800 11.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1730F5);margin-bottom:8px}
 .fcl-hero h1{font:800 30px/1.15 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 .fcl-hero p{font-size:15px;color:var(--muted,var(--text-muted,#4B5680));max-width:68ch;line-height:1.6;margin:0}
 .fclb{margin-top:24px;background:var(--surface,#FFFFFF);border:1px solid var(--border,#D3DCF7);border-radius:16px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
 .fclb-head{display:flex;flex-direction:column;align-items:center;gap:8px;grid-row:span 2}
 .fclb-tit{font:800 15px/1 'Bricolage Grotesque',sans-serif;text-align:center}.fclb-tit span{display:block;color:var(--accent,#1730F5);font-size:15px;margin-top:2px}
 .fclb h2{font:800 20px/1.2 'Bricolage Grotesque',sans-serif;margin:4px 0 4px}
-.fclb p.fclb-sub{margin:0 0 6px;font-size:13.5px;color:var(--muted,var(--text-muted,#4B5680))}
+.fclb p.fclb-sub{margin:0 0 6px;font-size:14px;color:var(--muted,var(--text-muted,#4B5680))}
 .fclb details{border-top:1px solid var(--border,#D3DCF7)}
 .fclb summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 0;font:700 15px 'Manrope',sans-serif}
 .fclb summary::-webkit-details-marker{display:none}
@@ -143,12 +144,12 @@ CSS = '''<style id="fcl-marca">
 def header(raiz, actual):
     todas = '' if actual == '' else f'<a class="fclh-todas" href="{raiz}">Todas las herramientas</a>'
     return (f'<header class="fclh"><div class="fclh-in"><a class="fclh-brand" href="{raiz}" aria-label="Finanzas con Lucas, inicio">'
-            f'<span class="fclh-mark">{MARK(25)}</span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas y calculadoras</small></span></a>'
+            f'<span class="fclh-mark">{MARK(25)}</span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas para mejorar tus finanzas</small></span></a>'
             f'<nav aria-label="Principal">{todas}<a class="ig-pill" href="{IG}" target="_blank" rel="noopener noreferrer"><span class="ig-icon">{IG_SVG}</span>'
             f'<span class="ig-label">Seguime<small>@LucasBergia.Fin</small></span></a></nav></div></header>')
 
 def footer(raiz):
-    return (f'<footer class="fclf"><div class="fclf-in"><div class="fclf-brand"><span class="fclh-mark">{MARK(25)}</span><div><b>Finanzas con Lucas</b><span>Finanzas personales con números reales · @LucasBergia.Fin</span></div></div>'
+    return (f'<footer class="fclf"><div class="fclf-in"><div class="fclf-brand"><span class="fclh-mark">{MARK(25)}</span><div><b>Finanzas con Lucas</b><span>Finanzas personales con números reales<br>@LucasBergia.Fin en Instagram</span></div></div>'
             f'<nav aria-label="Pie"><a href="{raiz}">Herramientas</a><a href="{IG}" target="_blank" rel="noopener noreferrer">Instagram</a><a href="{WA}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>'
             '<p class="fclf-legal">Herramientas educativas y gratuitas. Los resultados dependen de los datos que cargues y no son una recomendación de inversión ni reemplazan el asesoramiento profesional. Las tasas y la inflación cambian: revisá siempre los datos vigentes antes de decidir.</p></div></footer>')
 
@@ -160,7 +161,7 @@ def bianca(faq):
 
 def meta(carpeta, a):
     url = URL + (carpeta + '/' if carpeta else '')
-    tit = ('Finanzas con Lucas · ' + a['titulo']) if carpeta else 'Finanzas con Lucas · Herramientas y calculadoras'
+    tit = ('Finanzas con Lucas · ' + a['titulo']) if carpeta else 'Finanzas con Lucas · Herramientas para mejorar tus finanzas'
     d = html.escape(a['desc'], quote=True)
     return (f'<!--fcl-meta--><meta name="theme-color" content="#070B2E"><link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR">'
@@ -177,21 +178,23 @@ def aplicar(carpeta, a):
     s = re.sub(r'<style id="fcl-marca">.*?</style>', '', s, flags=re.S)
     s = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{html.escape(a["desc"], quote=True)}">', s, count=1)
     if carpeta == 'cuotas-vs-contado':
-        s = re.sub(r'<title>.*?</title>', '<title>Efectivo vs. Cuotas · Finanzas con Lucas</title>', s, count=1)
+        s = re.sub(r'<title>.*?</title>', '<title>Efectivo o cuotas · Finanzas con Lucas</title>', s, count=1)
+        # bloque de contacto con el mensaje de esta app (G3)
+        s = re.sub(r'<section class="fcl-contacto".*?</section>', lambda _: contacto_bloque('Efectivo o cuotas', 'cuotas'), s, count=1, flags=re.S)
     s = s.replace('</head>', meta(carpeta, a) + CSS + '</head>', 1)
     # encabezado
     s = re.sub(r'<header class="(?:top|fclh)".*?</header>', header(raiz, carpeta), s, count=1, flags=re.S)
     # pie (el viejo footer, la barra azul fija de cuotas y el pie de marca anterior)
     s = re.sub(r'<div class="footer-cta">.*?</div>\s*</div>', '', s, count=1, flags=re.S)
-    s = re.sub(r'<footer[^>]*>.*?</footer>', '', s, flags=re.S)
+    s = re.sub(r'\n?<footer[^>]*>.*?</footer>', '', s, flags=re.S)  # también el salto que se agrega al insertarlo
     s = s.replace('</main>', '</main>\n' + footer(raiz), 1)
     # Bianca pregunta, antes del bloque de contacto
-    s = re.sub(r'<section class="fclb[^"]*".*?</section>', '', s, flags=re.S)
+    s = re.sub(r'<section class="fclb[^"]*".*?</section>\n?', '', s, flags=re.S)  # también el salto que se agrega al insertarla
     if a.get('faq'):
         s = s.replace('<section class="fcl-contacto"', bianca(a['faq']) + '\n<section class="fcl-contacto"', 1)
     # encabezado de página en cuotas (no lo tenía)
     if carpeta == 'cuotas-vs-contado' and 'class="fcl-hero"' not in s:
-        s = s.replace('<main class="wrap">', '<main class="wrap"><div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><div class="eyebrow">Calculadora</div><h1>Efectivo vs. Cuotas</h1><p>¿Te conviene pagar en cuotas o de contado? Cargá el precio, las cuotas y dónde dejarías la plata, y hacé la cuenta con tus números.</p></div>', 1)
+        s = s.replace('<main class="wrap">', '<main class="wrap"><div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><h1>Efectivo o cuotas</h1><p>¿Pagar en cuotas o de contado? Cargá el precio, las cuotas y dónde dejarías la plata, y hacé la cuenta con tus números.</p></div>', 1)
     # íconos por herramienta en la página de inicio
     if carpeta == '':
         viejas = {c: re.search(r'<a class="tool-card" href="\./' + c + r'/">.*?</a>', s, re.S) for c in ORDEN}
@@ -199,19 +202,25 @@ def aplicar(carpeta, a):
             x = APPS[c]; m = viejas.get(c); desc = x.get('card') or (re.search(r'<p>(.*?)</p>', m.group(0), re.S).group(1) if m else x['desc'])
             return (f'<a class="tool-card" href="./{c}/">\n        <div class="tool-icon">{icono(x["icono"])}</div>\n        <div class="tool-info">\n          <h3>{x["titulo"]}</h3>\n          <p>{desc}</p>\n        </div>\n        <div class="tool-arrow">→</div>\n      </a>')
         cards = re.findall(r'<a class="tool-card".*?</a>', s, re.S)
-        bloque = '\n      '.join(tarjeta(c) for c in ORDEN)
+        # G7: las tres primeras van destacadas; el resto, bajo "Más herramientas"
+        bloque = ('\n      '.join(tarjeta(c) for c in ORDEN[:3]) + '\n      <h2 class="tl-h">Más herramientas</h2><div class="tool-list tool-mas">\n      '
+                  + '\n      '.join(tarjeta(c) for c in ORDEN[3:]))
+        if 'class="tool-list tool-mas"' not in s: bloque += '\n      </div>'  # la primera vez se agrega el cierre; después ya está después de la última tarjeta
+        s = s.replace('<div class="tool-list">', '<div class="tool-list tool-dest">', 1)
         ini = s.index(cards[0]); fin = s.index(cards[-1]) + len(cards[-1])
         s = s[:ini] + bloque + s[fin:]
-        s = s.replace('Cómo queda cada cuota mes a mes según la inflación que supongas.', 'Cuál te conviene según el CFT del banco y la inflación de INDEC.')
+        s = s.replace('Cómo queda cada cuota mes a mes según la inflación que supongas.', 'Cuál sale más barato según el CFT del banco y la inflación de INDEC.')
         s = re.sub(r'<section class="fclb-ig".*?</section>', '', s, flags=re.S)
         ig = (f'<section class="fclb fclb-ig" aria-labelledby="fclb-h"><div class="fclb-head">{sello_bianca(64)}<div class="fclb-tit">Bianca<span>pregunta</span></div></div>'
               '<div><h2 id="fclb-h">¿Tenés una pregunta de plata?</h2><p class="fclb-sub" style="margin-bottom:12px">Mandala por mensaje directo en Instagram. Las mejores las responde Lucas en la sección Bianca pregunta.</p>'
               f'<a href="https://ig.me/m/lucasbergia.fin" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:11px;background:#1730F5;color:#FFFFFF;font:800 14px Manrope,sans-serif;text-decoration:none">Mandar mi pregunta</a></div></section>')
         s = s.replace('<section class="fcl-contacto"', ig + '\n<section class="fcl-contacto"', 1)
     # en las páginas de gen.py el título pasa a ser el h1 de la página
-    s = re.sub(r'(<main>\s*)<a class="volver" href="\.\./">← Todas las herramientas</a>\s*<div class="eyebrow">Calculadora</div>\s*<h2>(.*?)</h2>\s*<p class="lead">(.*?)</p>',
-               r'\1<div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><div class="eyebrow">Calculadora</div><h1>\2</h1><p>\3</p></div>', s, count=1, flags=re.S)
-    open(ruta, 'w', encoding='utf-8').write(s)
+    s = re.sub(r'(<main>\s*)<a class="volver" href="\.\./">← Todas las herramientas</a>\s*(?:<div class="eyebrow">Calculadora</div>\s*)?<h2>(.*?)</h2>\s*<p class="lead">(.*?)</p>',
+               r'\1<div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><h1>\2</h1><p>\3</p></div>', s, count=1, flags=re.S)
+    # sin etiquetas chicas en mayúsculas arriba de los títulos (G5)
+    s = s.replace('<div class="eyebrow">Calculadora</div>', '')
+    open(ruta, 'w', encoding='utf-8', newline='').write(s)
     return ruta
 
 if __name__ == '__main__':

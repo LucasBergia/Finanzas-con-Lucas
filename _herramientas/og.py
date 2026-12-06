@@ -1,5 +1,5 @@
-import sys, asyncio
-sys.path.insert(0,'/home/claude/marca2'); sys.path.insert(0,'/home/claude/apps')
+import sys, asyncio, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from piezas import HELMET, GRANO
 from marca_apps import APPS, MARK, icono, REPO
 from playwright.async_api import async_playwright
@@ -18,7 +18,7 @@ def pag(c, a):
 </div></div></body></html>'''
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1200,'height':630})
+        b = await p.chromium.launch(channel='chrome'); pg = await b.new_page(viewport={'width':1200,'height':630})
         for c, a in APPS.items():
             await pg.set_content(pag(c, a)); await pg.wait_for_timeout(1200)
             out = f'{REPO}/{c + "/" if c else ""}og.png'; await pg.screenshot(path=out); print(out)

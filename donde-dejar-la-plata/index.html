@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y armamos tu propuesta personalizada.">
+<meta name="description" content="Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y algunas opciones que existen. Cada caso se revisa con un asesor, y el asesoramiento es sin cargo.">
 <title>Dónde dejar la plata · Finanzas con Lucas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%231730F5'/%3E%3Cg transform='translate(20 20) scale(.8)'%3E%3Cpath d='M20 10V80H90' fill='none' stroke='%23fff' stroke-width='17' stroke-linecap='square'/%3E%3Cpath d='M44 58L60 42L70 50L90 24' fill='none' stroke='%236FA0FF' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='90' cy='24' r='8' fill='%236FA0FF'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,15 +44,26 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .err{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bad-soft);color:var(--bad);font-size:13px;font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px}
-.kpi span{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .kpi b{display:block;font:800 24px 'Bricolage Grotesque',sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
 .kpi.ok b{color:var(--ok)}.kpi.bad b{color:var(--bad)}
 .verd{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:14.5px;line-height:1.55;margin-bottom:16px}
 .verd b{font-weight:800}
 .scroll{overflow-x:auto}
+.seg3{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.seg3 button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:700 13px Manrope,sans-serif;cursor:pointer}.seg3 button[aria-pressed=true]{background:#1730F5;border-color:#1730F5;color:#fff}
+/* Aviso para deslizar cuando la tabla no entra a lo ancho (lo activa el JS con la clase desborda) */
+.scroll.desborda::before{content:'Deslizá de costado para ver todas las columnas';position:sticky;left:0;display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+/* Respuesta al apretar botones y enlaces de acción */
+.seg3 button,.fc-wa,.prop a,.prop button,.irres{transition:background-color .15s,transform .1s}
+.seg3 button:active,.fc-wa:active,.prop a:active,.prop button:active,.irres:active{transform:translateY(1px)}
+/* Barra fija en celular que lleva al resultado, para no tener que buscarlo debajo de los datos */
+.irres{display:none}
+@media (max-width:860px){.irres{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:14px;background:#1730F5;color:#FFFFFF;text-decoration:none;font:700 14px 'Manrope',sans-serif;box-shadow:0 8px 24px rgba(7,11,46,.35);transition:opacity .2s,transform .2s}
+ .irres b{font:800 17px 'Bricolage Grotesque',sans-serif;white-space:nowrap}.irres.oculto{opacity:0;transform:translateY(16px);pointer-events:none}}
+@media (prefers-reduced-motion:reduce){.irres{transition:none}}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--border)}
+th{font-size:12.5px;font-weight:700;color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--border)}
 td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
 .nota{font-size:12px;color:var(--muted);line-height:1.55;margin-top:14px}
 footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-size:12px;color:var(--muted)}
@@ -68,33 +79,32 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-si
 .fcl-contacto .fc-qr span{display:block;font-size:10.5px;font-weight:700;color:#070B2E;line-height:1.3;margin-top:5px}
 @media (max-width:600px){.fcl-contacto .fc-qr{display:none}}
 </style>
-<!--fcl-meta--><meta name="theme-color" content="#070B2E"><link rel="canonical" href="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/"><meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR"><meta property="og:title" content="Finanzas con Lucas · Dónde dejar la plata"><meta property="og:description" content="Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y armamos tu propuesta personalizada."><meta property="og:url" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/"><meta property="og:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/og.png"><!--/fcl-meta--><style id="fcl-marca">
+<!--fcl-meta--><meta name="theme-color" content="#070B2E"><link rel="canonical" href="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/"><meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR"><meta property="og:title" content="Finanzas con Lucas · Dónde dejar la plata"><meta property="og:description" content="Contá cuánto tenés, para cuándo lo necesitás y qué buscás: te mostramos lo que paga hoy el mercado y algunas opciones que existen. Cada caso se revisa con un asesor, y el asesoramiento es sin cargo."><meta property="og:url" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/"><meta property="og:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/donde-dejar-la-plata/og.png"><!--/fcl-meta--><style id="fcl-marca">
 .fclh{position:sticky;top:0;z-index:20;background:rgba(7,11,46,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #23307A;color:#FFFFFF}
 .fclh-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
-.fclh-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#FFFFFF}
+.fclh-brand{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;color:#FFFFFF}
 .fclh-mark{width:38px;height:38px;border-radius:10px;background:#1730F5;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .fclh-word{font:800 17px/1.05 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}
 .fclh-word span{color:#6FA0FF;font-weight:500}
-.fclh-word small{display:block;font:700 10.5px/1.3 'Manrope',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#A9B6DA;margin-top:3px}
+.fclh-word small{display:block;font:600 12px/1.3 'Manrope',sans-serif;color:#A9B6DA;margin-top:3px}
 .fclh nav{display:flex;align-items:center;gap:6px}
-.fclh nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 12px;border-radius:10px;font:700 13px 'Manrope',sans-serif;color:#DCE6FF;text-decoration:none}
+.fclh nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-radius:10px;font:700 13px 'Manrope',sans-serif;color:#DCE6FF;text-decoration:none}
 .fclh nav a:hover{background:#101746;color:#FFFFFF}
 .fclh nav a[aria-current=page]{color:#FFFFFF;background:#101746}
 .fclh nav a.ig-pill{background:#101746;border:1px solid #23307A;padding:5px 12px 5px 5px}
 .fclh nav a.ig-pill .ig-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);display:flex;align-items:center;justify-content:center}
 .fclh nav a.ig-pill .ig-icon svg{width:15px;height:15px}
-.fclh .ig-label{display:flex;flex-direction:column;line-height:1.15}.fclh .ig-label small{font-weight:500;font-size:10.5px;color:#A9B6DA}
+.fclh .ig-label{display:flex;flex-direction:column;line-height:1.15}.fclh .ig-label small{font-weight:500;font-size:12px;color:#A9B6DA}
 @media (max-width:560px){.fclh-word small,.fclh .ig-label,.fclh nav a.fclh-todas{display:none}.fclh nav a.ig-pill{padding:5px}}
 .fcl-hero{margin:6px 0 22px}
 .fcl-hero .volver{display:inline-flex;align-items:center;min-height:44px;font:700 13px 'Manrope',sans-serif;color:var(--accent,#1730F5);text-decoration:none}
-.fcl-hero .eyebrow{font:800 11.5px 'Manrope',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#1730F5);margin-bottom:8px}
 .fcl-hero h1{font:800 30px/1.15 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 .fcl-hero p{font-size:15px;color:var(--muted,var(--text-muted,#4B5680));max-width:68ch;line-height:1.6;margin:0}
 .fclb{margin-top:24px;background:var(--surface,#FFFFFF);border:1px solid var(--border,#D3DCF7);border-radius:16px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
 .fclb-head{display:flex;flex-direction:column;align-items:center;gap:8px;grid-row:span 2}
 .fclb-tit{font:800 15px/1 'Bricolage Grotesque',sans-serif;text-align:center}.fclb-tit span{display:block;color:var(--accent,#1730F5);font-size:15px;margin-top:2px}
 .fclb h2{font:800 20px/1.2 'Bricolage Grotesque',sans-serif;margin:4px 0 4px}
-.fclb p.fclb-sub{margin:0 0 6px;font-size:13.5px;color:var(--muted,var(--text-muted,#4B5680))}
+.fclb p.fclb-sub{margin:0 0 6px;font-size:14px;color:var(--muted,var(--text-muted,#4B5680))}
 .fclb details{border-top:1px solid var(--border,#D3DCF7)}
 .fclb summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 0;font:700 15px 'Manrope',sans-serif}
 .fclb summary::-webkit-details-marker{display:none}
@@ -115,9 +125,9 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-si
 .fclh a:focus-visible,.fclf a:focus-visible{outline:2px solid #6FA0FF;outline-offset:2px}
 </style></head>
 <body>
-<header class="fclh"><div class="fclh-in"><a class="fclh-brand" href="../" aria-label="Finanzas con Lucas, inicio"><span class="fclh-mark"><svg viewBox="0 0 100 100" width="25" height="25" aria-hidden="true"><path d="M20 10 V80 H90" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="square"/><path d="M44 58 L60 42 L70 50 L90 24" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="8" fill="#6FA0FF"/></svg></span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas y calculadoras</small></span></a><nav aria-label="Principal"><a class="fclh-todas" href="../">Todas las herramientas</a><a class="ig-pill" href="https://www.instagram.com/lucasbergia.fin/" target="_blank" rel="noopener noreferrer"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.1" fill="white"/></svg></span><span class="ig-label">Seguime<small>@LucasBergia.Fin</small></span></a></nav></div></header>
+<header class="fclh"><div class="fclh-in"><a class="fclh-brand" href="../" aria-label="Finanzas con Lucas, inicio"><span class="fclh-mark"><svg viewBox="0 0 100 100" width="25" height="25" aria-hidden="true"><path d="M20 10 V80 H90" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="square"/><path d="M44 58 L60 42 L70 50 L90 24" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="8" fill="#6FA0FF"/></svg></span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas para mejorar tus finanzas</small></span></a><nav aria-label="Principal"><a class="fclh-todas" href="../">Todas las herramientas</a><a class="ig-pill" href="https://www.instagram.com/lucasbergia.fin/" target="_blank" rel="noopener noreferrer"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.1" fill="white"/></svg></span><span class="ig-label">Seguime<small>@LucasBergia.Fin</small></span></a></nav></div></header>
 <main>
-  <div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><div class="eyebrow">Calculadora</div><h1>Dónde dejar la plata</h1><p>Respondé cuatro preguntas. Te mostramos cuánto paga hoy el mercado en promedio, cuánto perdés si la plata queda quieta y qué alternativas se suelen analizar en tu caso. La propuesta concreta, con instrumentos y montos, la armamos juntos.</p></div>
+  <div class="fcl-hero"><a class="volver" href="../">← Todas las herramientas</a><h1>Dónde dejar la plata</h1><p>Respondé cuatro preguntas. Te mostramos cuánto paga hoy el mercado en promedio, cuánto perdés si la plata queda quieta y algunas opciones que existen. No hay una respuesta que sirva para todos: cada caso tiene que revisarse de forma personalizada con un asesor.</p></div>
   <div class="layout">
     <div class="card"><h3>Tus datos</h3><style>.layout>div{min-width:0}input[type=date],select{width:100%;min-height:46px;padding:10px 14px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:600 16px 'Manrope',sans-serif;color-scheme:light dark}
 .seg3{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.seg3 button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:700 13px Manrope,sans-serif;cursor:pointer}
@@ -127,8 +137,9 @@ td.g,th.g{text-align:left}tr.top td{font-weight:800}.cargando{color:var(--muted)
 .prop a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:11px;background:#0E7A41;color:#fff;font:800 15px Manrope,sans-serif;text-decoration:none}.prop a:hover{background:#0B6636}
 .fam{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.fam span{padding:7px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:700}
 .ref{font-size:13.5px;line-height:1.6;margin-top:12px}.ref b{font-weight:800}</style><label class="f" for="monto">¿Cuánto querés invertir?<small>En pesos. Si tenés dólares, poné el equivalente</small></label><input id="monto" type="text" inputmode="decimal" autocomplete="off" value="1.000.000"><label class="f">¿Para cuándo podés necesitar la plata?</label><div class="seg3" role="group" aria-label="¿Para cuándo podés necesitar la plata?" id="plazo"><button type="button" data-v="ya" aria-pressed="true">En cualquier momento</button><button type="button" data-v="corto" aria-pressed="false">En 1 a 6 meses</button><button type="button" data-v="largo" aria-pressed="false">En más de 6 meses</button></div><label class="f">¿Qué buscás?</label><div class="seg3" role="group" aria-label="¿Qué buscás?" id="obj"><button type="button" data-v="inf" aria-pressed="true">Que no pierda contra la inflación</button><button type="button" data-v="usd" aria-pressed="false">Protegerme en dólares</button><button type="button" data-v="renta" aria-pressed="false">Cobrar una renta</button><button type="button" data-v="crec" aria-pressed="false">Hacerla crecer a largo plazo</button></div><label class="f">Si en un mes tu inversión baja 10%, ¿qué hacés?</label><div class="seg3" role="group" aria-label="Si en un mes tu inversión baja 10%, ¿qué hacés?" id="riesgo"><button type="button" data-v="bajo" aria-pressed="true">Vendo: no quiero perder</button><button type="button" data-v="medio" aria-pressed="false">Espero a que se recupere</button><button type="button" data-v="alto" aria-pressed="false">Aprovecho y compro más</button></div><div id="err" class="err" role="alert" hidden></div></div>
-    <div class="card"><h3>Resultado</h3><div class="kpis" id="k"></div><div class="verd" id="v"><span class="cargando">Buscando las tasas de hoy…</span></div><h3 style="margin-top:4px">Lo que solemos analizar en un caso como el tuyo</h3><div class="fam" id="fam"></div><p class="nota" style="margin-top:6px">Son familias de instrumentos, no recomendaciones. Cuál conviene, en qué proporción y con qué plataforma depende de tus números, de los impuestos y de los costos: eso lo vemos en la consulta.</p><div class="prop"><h4>Pedí tu propuesta personalizada</h4><p id="propTxt">Te escribo con una propuesta concreta para tu monto y tu plazo. Tus respuestas ya van en el mensaje.</p><a id="waProp" href="#" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>Quiero mi propuesta</a></div><div class="nota" id="nota"></div></div>
+    <div class="card" id="res"><h3>Resultado</h3><div class="kpis" id="k"></div><div class="verd" id="v"><span class="cargando">Buscando las tasas de hoy…</span></div><h3 style="margin-top:4px">Algunas opciones que existen</h3><div class="fam" id="fam"></div><p class="nota" style="margin-top:6px">Son ejemplos de tipos de inversión, no recomendaciones. Si alguna sirve para vos, en qué proporción y dónde hacerla depende de tus números, de tus impuestos, de los costos y de cuánto riesgo podés tomar. Por eso cada caso tiene que revisarse de forma personalizada y especializada con un asesor.</p><div class="prop"><h4>¿Necesitás ayuda para entender dónde invertir y cómo?</h4><p id="propTxt">Escribime y te ayudo a verlo con tus números. El asesoramiento es sin cargo. Tus respuestas ya van en el mensaje.</p><a id="waProp" href="#" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>Quiero asesoramiento sin cargo</a></div><div class="nota" id="nota"></div></div>
   </div>
+  <a class="irres oculto" id="irres" href="#res"><span id="irresLbl">Ver resultado</span><b id="irresTxt"></b></a>
   <section class="fclb" aria-labelledby="fclb-h"><div class="fclb-head"><div style="position: relative; width: 74.24px; height: 69.12px; flex-shrink: 0"><div style="position: absolute; left: 0; bottom: 0"><svg width="64" height="64" viewBox="0 0 200 200" role="img" aria-label="Bianca, caniche blanca"><circle cx="100" cy="100" r="100" fill="#1730F5"></circle>
 <g stroke="#B9C8EE" stroke-width="2.2" fill="#FFFFFF" stroke-linejoin="round">
 <ellipse cx="52" cy="112" rx="24" ry="38"></ellipse><ellipse cx="148" cy="112" rx="24" ry="38"></ellipse>
@@ -139,7 +150,7 @@ td.g,th.g{text-align:left}tr.top td{font-weight:800}.cargando{color:var(--muted)
 <circle cx="80" cy="106" r="7" fill="#0B1030"></circle><circle cx="120" cy="106" r="7" fill="#0B1030"></circle><circle cx="82.5" cy="103.5" r="2.2" fill="#FFFFFF"></circle><circle cx="122.5" cy="103.5" r="2.2" fill="#FFFFFF"></circle>
 <path d="M90 122 Q100 116 110 122 Q108 132 100 133 Q92 132 90 122 Z" fill="#0B1030"></path>
 <path d="M100 133 V140 M100 140 Q93 147 86 142 M100 140 Q107 147 114 142" fill="none" stroke="#0B1030" stroke-width="2.6" stroke-linecap="round"></path>
-<path d="M64 160 Q100 178 136 160" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round"></path><circle cx="100" cy="172" r="7" fill="#DCE6FF" stroke="#6FA0FF" stroke-width="2"></circle></svg></div><svg style="position: absolute; right: 0; top: 0" width="28.16" height="28.16" viewBox="0 0 100 100" role="img" aria-label="Pregunta"><path d="M22 6 H78 A18 18 0 0 1 96 24 V56 A18 18 0 0 1 78 74 H44 L20 94 V74 A18 18 0 0 1 4 56 V24 A18 18 0 0 1 22 6 Z" fill="#FFFFFF" stroke="#070B2E" stroke-width="5"></path><text x="50" y="60" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="56" fill="#1730F5">?</text></svg></div><div class="fclb-tit">Bianca<span>pregunta</span></div></div><div><h2 id="fclb-h">Las preguntas que todos se hacen</h2><p class="fclb-sub">Bianca pregunta lo que nadie se anima a preguntar. Responde Lucas.</p><details><summary>¿Por qué no me dicen directamente qué fondo elegir?</summary><p>Porque la mejor opción depende de tu plazo, de cuánto riesgo aceptás, de los impuestos y de los costos de cada plataforma. La tasa más alta de hoy no siempre es la que más te conviene: eso se define mirando tu caso.</p></details><details><summary>¿Qué pasa cuando pido la propuesta?</summary><p>Se abre WhatsApp con tus respuestas ya escritas. Lo mandás, Lucas lo revisa y te responde con alternativas concretas para tu monto y tu plazo.</p></details><details><summary>¿Qué es un fondo money market?</summary><p>Un fondo que invierte en colocaciones muy cortas, como cuentas remuneradas, plazos fijos y cauciones. Se puede rescatar en el día y es el que usan muchas billeteras virtuales para que tu saldo rinda.</p></details></div></section>
+<path d="M64 160 Q100 178 136 160" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round"></path><circle cx="100" cy="172" r="7" fill="#DCE6FF" stroke="#6FA0FF" stroke-width="2"></circle></svg></div><svg style="position: absolute; right: 0; top: 0" width="28.16" height="28.16" viewBox="0 0 100 100" role="img" aria-label="Pregunta"><path d="M22 6 H78 A18 18 0 0 1 96 24 V56 A18 18 0 0 1 78 74 H44 L20 94 V74 A18 18 0 0 1 4 56 V24 A18 18 0 0 1 22 6 Z" fill="#FFFFFF" stroke="#070B2E" stroke-width="5"></path><text x="50" y="60" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="56" fill="#1730F5">?</text></svg></div><div class="fclb-tit">Bianca<span>pregunta</span></div></div><div><h2 id="fclb-h">Las preguntas que todos se hacen</h2><p class="fclb-sub">Bianca pregunta lo que nadie se anima a preguntar. Responde Lucas.</p><details><summary>¿Por qué no me dicen directamente dónde invertir?</summary><p>Porque la mejor opción depende de tu plazo, de cuánto riesgo aceptás, de los impuestos y de los costos de cada plataforma. La tasa más alta de hoy no siempre es la mejor para vos: eso se define revisando tu caso con un asesor.</p></details><details><summary>¿Qué pasa cuando pido asesoramiento?</summary><p>Se abre WhatsApp con tus respuestas ya escritas. Lo mandás, Lucas lo revisa y te ayuda a entender qué opciones hay para tu monto y tu plazo. El asesoramiento es sin cargo.</p></details><details><summary>¿Qué es un fondo money market?</summary><p>Un fondo que invierte en colocaciones muy cortas, como cuentas remuneradas, plazos fijos y cauciones. Se puede rescatar en el día y es el que usan muchas billeteras virtuales para que tu saldo rinda.</p></details></div></section>
 <section class="fcl-contacto" aria-label="Contacto">
   <div class="fc-t"><h3>¿Querés que lo miremos juntos?</h3><p>Escribime por WhatsApp y vemos cómo ordenar tus inversiones.</p>
   <a class="fc-wa" href="https://wa.me/5493624689882?text=Hola%20Lucas%2C%20estuve%20usando%20la%20aplicaci%C3%B3n%20D%C3%B3nde%20dejar%20la%20plata%20y%20quiero%20que%20me%20brindes%20asesoramiento%20sobre%20inversiones." target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>Hablar con Lucas</a></div>
@@ -147,13 +158,39 @@ td.g,th.g{text-align:left}tr.top td{font-weight:800}.cargando{color:var(--muted)
 <span>Escaneá con el celular</span></div>
 </section>
 </main>
-<footer class="fclf"><div class="fclf-in"><div class="fclf-brand"><span class="fclh-mark"><svg viewBox="0 0 100 100" width="25" height="25" aria-hidden="true"><path d="M20 10 V80 H90" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="square"/><path d="M44 58 L60 42 L70 50 L90 24" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="8" fill="#6FA0FF"/></svg></span><div><b>Finanzas con Lucas</b><span>Finanzas personales con números reales · @LucasBergia.Fin</span></div></div><nav aria-label="Pie"><a href="../">Herramientas</a><a href="https://www.instagram.com/lucasbergia.fin/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5493624689882?text=Hola%20Lucas%2C%20estuve%20usando%20las%20herramientas%20de%20Finanzas%20con%20Lucas%20y%20quiero%20que%20me%20brindes%20asesoramiento." target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><p class="fclf-legal">Herramientas educativas y gratuitas. Los resultados dependen de los datos que cargues y no son una recomendación de inversión ni reemplazan el asesoramiento profesional. Las tasas y la inflación cambian: revisá siempre los datos vigentes antes de decidir.</p></div></footer>
-
+<footer class="fclf"><div class="fclf-in"><div class="fclf-brand"><span class="fclh-mark"><svg viewBox="0 0 100 100" width="25" height="25" aria-hidden="true"><path d="M20 10 V80 H90" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="square"/><path d="M44 58 L60 42 L70 50 L90 24" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="8" fill="#6FA0FF"/></svg></span><div><b>Finanzas con Lucas</b><span>Finanzas personales con números reales<br>@LucasBergia.Fin en Instagram</span></div></div><nav aria-label="Pie"><a href="../">Herramientas</a><a href="https://www.instagram.com/lucasbergia.fin/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://wa.me/5493624689882?text=Hola%20Lucas%2C%20estuve%20usando%20las%20herramientas%20de%20Finanzas%20con%20Lucas%20y%20quiero%20que%20me%20brindes%20asesoramiento." target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><p class="fclf-legal">Herramientas educativas y gratuitas. Los resultados dependen de los datos que cargues y no son una recomendación de inversión ni reemplazan el asesoramiento profesional. Las tasas y la inflación cambian: revisá siempre los datos vigentes antes de decidir.</p></div></footer>
 <script>
 const $ = id => document.getElementById(id);
-const nf = (v, d) => isFinite(v) ? Number(v).toLocaleString('es-AR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '—';
-const plata = v => isFinite(v) ? (v < 0 ? '−$' : '$') + nf(Math.abs(v)) : '—';
-const pc = (v, d) => isFinite(v) ? nf(v * 100, d == null ? 1 : d) + '%' : '—';
+const nf = (v, d) => isFinite(v) ? Number(v).toLocaleString('es-AR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '-';
+/* Redondea a pesos; si el resultado es 0 no le pone signo (evita "−$0") */
+const plata = v => { if (!isFinite(v)) return '-'; const r = Math.round(v); return (r < 0 ? '−$' : '$') + nf(Math.abs(r)); };
+const pc = (v, d) => isFinite(v) ? nf(v * 100, d == null ? 1 : d) + '%' : '-';
+const enUSD = v => isFinite(v) ? 'US$ ' + nf(v, Math.abs(v) < 10 ? 2 : 0) : '-';
+const nMeses = n => n + (n === 1 ? ' mes' : ' meses');
+/* Datos compartidos con copia en el navegador: si no hay internet se usa la última copia guardada */
+async function fclJSON(url, horas) {
+  const k = 'fcl:' + url; let g = null; try { g = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+  if (g && Date.now() - g.t < horas * 3600e3) return g.d;
+  try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); const d = await r.json(); try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), d })); } catch (e) {} return d; }
+  catch (e) { if (g) return g.d; throw e; }
+}
+/* Dólar MEP del último día hábil (venta), vía ArgentinaDatos */
+async function fclMEP() { const d = await fclJSON('https://api.argentinadatos.com/v1/cotizaciones/dolares/bolsa', 4); const u = d[d.length - 1]; return { v: u.venta, fecha: u.fecha }; }
+/* Inflación esperada para los próximos 12 meses (mediana del REM del Banco Central, en % anual) */
+async function fclREM() { const desde = new Date(Date.now() - 200 * 864e5).toISOString().slice(0, 10);
+  const j = await fclJSON('https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/29?desde=' + desde + '&limit=20', 12);
+  const d = j.results[0].detalle.slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1)[0]; if (!(d && d.valor > 0 && d.valor < 500)) throw new Error('REM'); return { anual: d.valor / 100, fecha: d.fecha }; }
+/* Inflación mensual oficial de INDEC, tal como la publica el Banco Central (variable 27, desde 1943), de la más vieja a la más nueva */
+async function fclIPC() { const j = await fclJSON('https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/27?limit=3000', 12);
+  const d = j.results[0].detalle.map(x => ({ fecha: x.fecha, valor: x.valor })).sort((a, b) => a.fecha < b.fecha ? -1 : 1); if (d.length < 100) throw new Error('IPC'); return d; }
+/* Dólar oficial del Banco Central: minorista, promedio vendedor de los bancos (variable 4, desde junio de 2010); antes, el mayorista de referencia (variable 5, desde 2002) */
+async function fclOficial() {
+  const bajar = async (v, desde, hasta) => { let out = [], off = 0; for (;;) { const j = await fclJSON(`https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/${v}?desde=${desde}&hasta=${hasta}&limit=3000&offset=${off}`, 12); const d = j.results[0].detalle; out = out.concat(d); if (d.length < 3000) return out; off += 3000; } };
+  const hoy = new Date().toISOString().slice(0, 10), [mino, mayo] = await Promise.all([bajar(4, '2010-06-01', hoy), bajar(5, '2002-01-01', '2010-05-31')]), m = new Map();
+  mayo.forEach(x => m.set(x.fecha, { fecha: x.fecha, venta: x.valor, tipo: 'mayorista' })); mino.forEach(x => m.set(x.fecha, { fecha: x.fecha, venta: x.valor, tipo: 'minorista' }));
+  return [...m.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1); }
+/* Mensaje de WhatsApp con el resultado: lo usan todos los botones "Hablar con Lucas" de la página */
+function fclWA(texto) { const url = 'https://wa.me/5493624689882?text=' + encodeURIComponent(texto); document.querySelectorAll('a.fc-wa').forEach(a => a.href = url); return url; }
 /* Acepta 1.000.000 · 1000000 · 21,5 · 21.5 */
 function num(str) { let s = String(str == null ? '' : str).trim().replace(/[\s$%]/g, ''); if (!s) return NaN;
   const c = s.lastIndexOf(','), p = s.lastIndexOf('.');
@@ -180,20 +217,27 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 const fLarga = s => { const [a, m, d] = s.split('-').map(Number); return d + ' de ' + MESES[m - 1] + ' de ' + a; };
 const fCorta2 = s => s.slice(8) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
 const mesTxt = s => MESES[+s.slice(5, 7) - 1] + ' de ' + s.slice(0, 4);
+/* Cotización del dólar: con centavos si es menor a $100 (por ejemplo, $38,11 en 2019) */
+const cot = v => v < 100 ? '$' + nf(v, 2) : plata(v);
 /* Valor de una serie diaria en una fecha (el último dato igual o anterior) */
 function valorEn(serie, f, campo) { const t = dia(f); let lo = 0, hi = serie.length - 1, r = -1;
   while (lo <= hi) { const m = (lo + hi) >> 1; if (dia(serie[m].fecha) <= t) { r = m; lo = m + 1; } else hi = m - 1; }
-  return r < 0 ? null : { v: serie[r][campo || 'venta'], fecha: serie[r].fecha }; }
-/* Inflación acumulada entre dos fechas con el IPC mensual de INDEC (prorrateado por días dentro de cada mes) */
-function inflEntre(ipc, f0, f1) {
+  return r < 0 ? null : { v: serie[r][campo || 'venta'], fecha: serie[r].fecha, tipo: serie[r].tipo }; }
+/* Inflación acumulada entre dos fechas con el IPC mensual de INDEC (prorrateado por días dentro de cada mes).
+   G1: los meses que INDEC todavía no publicó se completan con la inflación esperada (REM mensual) y se cuentan como estimados. */
+function inflEntre(ipc, f0, f1, remMensual) {
   const m = new Map(ipc.map(x => [x.fecha.slice(0, 7), x.valor / 100])), ult = ipc[ipc.length - 1].fecha.slice(0, 7);
-  let t = dia(f0), fin = dia(f1), f = 1, completo = true;
+  let t = dia(f0), fin = dia(f1), f = 1, completo = true, estimados = [];
   while (t < fin) { const d = new Date(t), a = d.getUTCFullYear(), mm = d.getUTCMonth(), ini = Date.UTC(a, mm, 1), sig = Date.UTC(a, mm + 1, 1);
-    const hasta = Math.min(sig, fin), k = iso(ini).slice(0, 7), pi = m.get(k);
-    if (pi == null) { completo = false; break; }
+    const hasta = Math.min(sig, fin), k = iso(ini).slice(0, 7); let pi = m.get(k);
+    if (pi == null) { if (remMensual == null || k <= ult) { completo = false; break; } pi = remMensual; estimados.push(k); }
     f *= Math.pow(1 + pi, (hasta - t) / (sig - ini)); t = hasta; }
-  return { f, ult, completo };
+  return { f, ult, completo, estimados };
 }
+/* Texto para avisar qué meses son estimados */
+const mesesTxt = l => { const n = l.map(k => MESES[+k.slice(5, 7) - 1]); return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1]; };
+function avisoInfl(inf, rem) { if (inf.estimados.length) return ` INDEC publicó la inflación hasta ${mesTxt(inf.ult + '-01')}; para ${mesesTxt(inf.estimados)} se usa la inflación esperada del Banco Central (${pc(rem, 1)} por mes), así que esa parte es <b>estimada</b>.`;
+  return inf.completo ? '' : ` La inflación se cuenta hasta ${mesTxt(inf.ult + '-01')}, el último dato publicado por INDEC.`; }
 function segValor(id) { return document.querySelector('#' + id + ' [aria-pressed=true]').dataset.v; }
 function segs(fn) { document.querySelectorAll('.seg3').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); fn(); })); }
 function escuchar(fn) { document.querySelectorAll('input,select').forEach(i => i.addEventListener('input', fn)); segs(fn); }
@@ -210,11 +254,13 @@ async function fclTasasHoy() {
   return { pf: med(pfs), pfMax: Math.max(...pfs), mm: med(mm), mmMax: Math.max(...mm), nPf: pfs.length, nMm: mm.length, fecha };
 }
 async function fclInflacionHoy() {
-  const u = 'https://api.argentinadatos.com/v1/finanzas/indices/inflacion', r = await fetch(u); const d = await r.json(); const ult = d.slice(-12);
+  /* Inflación oficial de INDEC publicada por el Banco Central (variable 27) */
+  const r = await fetch('https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/27?limit=13'); const d = (await r.json()).results[0].detalle.slice().sort((a, b) => a.fecha < b.fecha ? -1 : 1); const ult = d.slice(-12);
+  if (ult.length < 12) throw new Error('IPC');
   return { mensual: ult[11].valor / 100, anual: ult.reduce((a, x) => a * (1 + x.valor / 100), 1) - 1, fecha: ult[11].fecha };
 }
 
-let T = null, REM = null;
+let T = null, REM = null, MEP = null;
 const TXT = { plazo: { ya: 'la puedo necesitar en cualquier momento', corto: 'la necesito en 1 a 6 meses', largo: 'no la necesito por más de 6 meses' },
   obj: { inf: 'que no pierda contra la inflación', usd: 'protegerme en dólares', renta: 'cobrar una renta', crec: 'hacerla crecer a largo plazo' },
   riesgo: { bajo: 'si baja 10% vendo', medio: 'si baja 10% espero', alto: 'si baja 10% compro más' } };
@@ -233,23 +279,46 @@ function calc() {
   const monto = num($('monto').value), pl = segValor('plazo'), ob = segValor('obj'), ri = segValor('riesgo'), e = [];
   marcar('monto', !(monto > 0)); if (!(monto > 0)) e.push('Ingresá el monto.'); errores(e);
   $('fam').innerHTML = familias(pl, ob, ri).map(x => '<span>' + x + '</span>').join('');
-  const msg = `Hola Lucas, usé "Dónde dejar la plata". Tengo ${monto > 0 ? plata(monto) : 'un monto'} para invertir, ${TXT.plazo[pl]}, busco ${TXT.obj[ob]} y ${TXT.riesgo[ri]}. ¿Me armás una propuesta?`;
+  const msg = `Hola Lucas, usé "Dónde dejar la plata". Tengo ${monto > 0 ? plata(monto) : 'un monto'} para invertir, ${TXT.plazo[pl]}, busco ${TXT.obj[ob]} y ${TXT.riesgo[ri]}. ¿Me ayudás a entender dónde invertir y cómo?`;
   const url = 'https://wa.me/5493624689882?text=' + encodeURIComponent(msg); $('waProp').href = url; document.querySelectorAll('a.fc-wa').forEach(a => a.href = url);
   if (e.length || !T) { $('k').innerHTML = ''; if (e.length) $('v').textContent = 'Completá el monto para ver tu diagnóstico.'; return; }
-  const inf = REM ? REM / 100 : null, gPf = monto * T.pf, gMm = monto * T.mm;
+  /* W3: con los intereses reinvertidos (plazo fijo renovado cada 30 días; money market con interés diario) */
+  const inf = REM ? REM / 100 : null, aPf = Math.pow(1 + T.pf * 30 / 365, 365 / 30) - 1, aMm = Math.pow(1 + T.mm / 365, 365) - 1, gPf = monto * aPf, gMm = monto * aMm;
   $('k').innerHTML = `<div class="kpi"><span>Plazo fijo, promedio</span><b>${pc(T.pf)}</b><small>tasa anual, valor del medio entre ${T.nPf} bancos</small></div>
    <div class="kpi"><span>Money market, promedio</span><b>${pc(T.mm)}</b><small>tasa anual, valor del medio entre ${T.nMm} fondos</small></div>
-   <div class="kpi ${inf != null ? 'bad' : ''}"><span>Inflación esperada</span><b>${inf != null ? pc(inf) : '—'}</b><small>próximos 12 meses, según el Banco Central</small></div>`;
-  $('v').innerHTML = (inf != null ? `Si tus ${plata(monto)} quedan quietos, en un año pierden <b>${plata(monto * inf / (1 + inf))}</b> de poder de compra. ` : '') +
-    `A las tasas promedio de hoy, un plazo fijo te daría unos <b>${plata(gPf)}</b> en un año y un fondo money market unos <b>${plata(gMm)}</b>` +
-    (inf != null ? `: ${T.pf > inf || T.mm > inf ? 'por encima de la inflación esperada.' : 'por debajo de la inflación esperada.'} ` : '. ') +
-    'Con una cartera armada para tu caso se puede buscar más rendimiento o más protección, según lo que priorices.';
+   <div class="kpi ${inf != null ? 'bad' : ''}"><span>Inflación esperada</span><b>${inf != null ? pc(inf) : '-'}</b><small>próximos 12 meses, según el Banco Central</small></div>`;
+  const arriba = [aPf > inf, aMm > inf];
+  $('v').innerHTML = (MEP ? `Tus ${plata(monto)} equivalen a <b>${enUSD(monto / MEP.v)}</b> al dólar MEP de hoy. ` : '') +
+    (inf != null ? `Si quedan quietos, en un año pierden <b>${plata(monto * inf / (1 + inf))}</b> de poder de compra. ` : '') +
+    `A las tasas promedio de hoy y reinvirtiendo los intereses, un plazo fijo te daría unos <b>${plata(gPf)}</b> en un año y un fondo money market unos <b>${plata(gMm)}</b>` +
+    (inf != null ? (arriba[0] && arriba[1] ? ': los dos quedan por encima de la inflación esperada. ' : !arriba[0] && !arriba[1] ? ': los dos quedan por debajo de la inflación esperada. ' : `: ${arriba[0] ? 'el plazo fijo' : 'el money market'} queda por encima de la inflación esperada y ${arriba[0] ? 'el money market' : 'el plazo fijo'} por debajo. `) : '. ') +
+    'Son promedios de referencia, no una indicación de qué hacer: la opción adecuada depende de tu caso y hay que revisarla con un asesor.';
   $('nota').innerHTML = `Referencias de hoy: tasas para clientes que informan los bancos al Banco Central y variación diaria de los fondos money market con más de $1.000 millones (al ${fLarga(T.fecha)}), vía ArgentinaDatos; inflación esperada: mediana del Relevamiento de Expectativas de Mercado (REM) del Banco Central. Se actualizan solas. Los rendimientos pasados no garantizan los futuros.`;
 }
 escuchar(calc); calc();
+fclMEP().then(m => { MEP = m; calc(); }).catch(() => {});
 Promise.all([fclTasasHoy(), traer('https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/29?desde=' + iso(Date.now() - 200 * 864e5) + '&limit=20', 12).catch(() => null)]).then(([t, r]) => {
   T = t; if (r) { const d = r.results[0].detalle.slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1)[0]; if (d && d.valor > 0) REM = d.valor; } calc();
-}).catch(() => { $('v').textContent = 'No pudimos traer las tasas de hoy. Igual podés pedir tu propuesta con el botón de abajo.'; });
+}).catch(() => { $('v').textContent = 'No pudimos traer las tasas de hoy. Igual podés pedir asesoramiento sin cargo con el botón de abajo.'; });
+
+/* Barra "Ver resultado" en celular: muestra el dato principal y se esconde cuando el resultado ya está a la vista */
+(function () { const bar = document.getElementById('irres'), res = document.getElementById('res'); if (!bar || !res) return;
+  let visible = false;
+  const pintar = () => { const k = res.querySelector('[data-resumen]') || res.querySelector('.kpi');
+    if (!k) { bar.classList.add('oculto'); return; }
+    const par = (k.dataset.resumen || '').split('|'), lbl = k.querySelector('span'), val = k.querySelector('b');
+    document.getElementById('irresLbl').textContent = par[1] ? par[0] : lbl ? lbl.textContent : 'Ver resultado';
+    document.getElementById('irresTxt').textContent = par[1] ? par[1] : val ? val.textContent : '';
+    bar.classList.toggle('oculto', visible); };
+  new MutationObserver(pintar).observe(res, { childList: true, subtree: true, characterData: true });
+  /* se esconde si el resultado o el bloque de contacto están en pantalla */
+  const vistos = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); visible = vistos.size > 0; pintar(); }, { threshold: 0.15 });
+  [res, document.querySelector('.fcl-contacto'), document.querySelector('footer')].forEach(x => x && io.observe(x));
+  pintar(); })();
+/* Tablas anchas: avisa que se puede deslizar */
+(function () { const marcar = () => document.querySelectorAll('.scroll').forEach(s => s.classList.toggle('desborda', s.scrollWidth > s.clientWidth + 2));
+  new ResizeObserver(marcar).observe(document.body); marcar(); })();
 </script>
 </body>
 </html>

@@ -15,7 +15,9 @@ async function fclTasasHoy() {
   return { pf: med(pfs), pfMax: Math.max(...pfs), mm: med(mm), mmMax: Math.max(...mm), nPf: pfs.length, nMm: mm.length, fecha };
 }
 async function fclInflacionHoy() {
-  const u = 'https://api.argentinadatos.com/v1/finanzas/indices/inflacion', r = await fetch(u); const d = await r.json(); const ult = d.slice(-12);
+  /* Inflación oficial de INDEC publicada por el Banco Central (variable 27) */
+  const r = await fetch('https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/27?limit=13'); const d = (await r.json()).results[0].detalle.slice().sort((a, b) => a.fecha < b.fecha ? -1 : 1); const ult = d.slice(-12);
+  if (ult.length < 12) throw new Error('IPC');
   return { mensual: ult[11].valor / 100, anual: ult.reduce((a, x) => a * (1 + x.valor / 100), 1) - 1, fecha: ult[11].fecha };
 }
 '''
@@ -30,14 +32,15 @@ def cuotas(ruta):
   var MESES_V = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   fclInflacionHoy().then(function (x) { var m = MESES_V[+x.fecha.slice(5, 7) - 1] + ' ' + x.fecha.slice(0, 4);
     document.getElementById('hintInf').innerHTML = 'Último dato de INDEC (' + m + '): <strong class="num">' + pct(x.mensual * 100, 1) + '</strong> mensual (' + pct(x.anual * 100, 1) + ' en los últimos 12 meses). Se actualiza solo; podés cambiarlo por tu propia proyección.';
-    if (!tocado.inflacion) { els.inflacion.value = (Math.round(x.mensual * 1000) / 10).toFixed(1); render(); } }).catch(function () {});
+    if (!tocado.inflacion) { els.inflacion.value = (Math.round(x.mensual * 1000) / 10).toFixed(1).replace('.', ','); render(); } }).catch(function () {});
   fclTasasHoy().then(function (t) { var r = function (v) { return Math.round(v * 100); };
     if (isFinite(t.mm)) { DEFAULT_TNA.fci = r(t.mm); CHIPS.fci = [r(t.mm) - 6, r(t.mm) - 3, r(t.mm), r(t.mmMax)].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }); }
     if (isFinite(t.pf)) { DEFAULT_TNA.pf = r(t.pf); CHIPS.pf = [r(t.pf) - 3, r(t.pf), r(t.pfMax)].filter(function (v, i, a) { return v > 0 && a.indexOf(v) === i; }); }
     if (!tocado.tna) els.tna.value = DEFAULT_TNA[state.instrumento]; renderChips(); render(); }).catch(function () {});
 '''
     s = s.replace('  renderChips();\n  render();\n})();', '/*fcl-vivo*/' + vivo + '/*/fcl-vivo*/\n  renderChips();\n  render();\n})();', 1)
-    open(ruta, 'w', encoding='utf-8').write(s)
+    open(ruta, 'w', encoding='utf-8', newline='').write(s)
 
 if __name__ == '__main__':
-    cuotas('/home/claude/finanzas-con-lucas/cuotas-vs-contado/index.html'); print('ok')
+    import os
+    cuotas(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cuotas-vs-contado', 'index.html')); print('ok')
