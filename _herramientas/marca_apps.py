@@ -7,6 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))  # carpeta _herramientas
 sys.path.insert(0, AQUI)
 from piezas import sello_bianca
 from contacto import bloque as contacto_bloque
+import numeros
 REPO = os.path.dirname(AQUI)  # carpeta del sitio
 URL = 'https://lucasbergia.github.io/Finanzas-con-Lucas/'
 WA = 'https://wa.me/5493624689882?text=' + 'Hola%20Lucas%2C%20estuve%20usando%20las%20herramientas%20de%20Finanzas%20con%20Lucas%20y%20quiero%20que%20me%20brindes%20asesoramiento.'
@@ -189,6 +190,8 @@ def aplicar(carpeta, a):
         # bloque de contacto con el mensaje de esta app (G3)
         s = re.sub(r'<section class="fcl-contacto".*?</section>', lambda _: contacto_bloque('Efectivo o cuotas', 'cuotas'), s, count=1, flags=re.S)
     s = s.replace('</head>', meta(carpeta, a) + CSS + '</head>', 1)
+    # puntos de miles mientras se escribe en los campos de montos (numeros.py)
+    s = numeros.aplicar(s, carpeta)
     # encabezado
     s = re.sub(r'<header class="(?:top|fclh)".*?</header>', header(raiz, carpeta), s, count=1, flags=re.S)
     # pie (el viejo footer, la barra azul fija de cuotas y el pie de marca anterior)

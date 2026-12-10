@@ -13,6 +13,7 @@ sh _herramientas/build.sh
 - `index.html` (inicio) y `cuotas-vs-contado/index.html` están hechos a mano: se editan directo, y los scripts sólo les agregan la marca y los datos vivos.
 - `vivo.py`: tasas e inflación que se actualizan solas (cuotas, meta de ahorro, dónde dejar la plata).
 - `contacto.py`: bloque de WhatsApp con QR y el mensaje de cada app.
+- `numeros.py`: pone los puntos de miles mientras se escribe en los campos de montos de todas las apps. Un campo de montos nuevo se suma en su lista `MILES` (o con `data-miles` en el HTML).
 - `marca_apps.py`: encabezado, pie, Bianca pregunta, metadatos y tarjetas del inicio.
 - `og.py`: imágenes para compartir (usa el Chrome instalado).
 
