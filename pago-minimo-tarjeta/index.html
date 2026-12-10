@@ -125,7 +125,47 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-si
 .fclf-legal{grid-column:1/-1;margin:0;padding-top:16px;border-top:1px solid #1B2566;font-size:12px;line-height:1.6;color:#A9B6DA}
 @media (max-width:700px){.fclf-in{grid-template-columns:1fr}}
 .fclh a:focus-visible,.fclf a:focus-visible{outline:2px solid #6FA0FF;outline-offset:2px}
-</style></head>
+</style><script id="fcl-numeros">
+/* Puntos de miles mientras se escribe, en los campos con data-miles (ver _herramientas/numeros.py) */
+(function () {
+  var esMiles = function (el) { return el && el.tagName === 'INPUT' && el.hasAttribute('data-miles'); };
+  /* cuántos dígitos y comas hay antes de la posición p */
+  var cuenta = function (s, p) { var n = 0; for (var i = 0; i < p && i < s.length; i++) if (/[\d,]/.test(s[i])) n++; return n; };
+  /* "0.5" o ".5": ahí el punto es la coma decimal */
+  var puntoDecimal = function (s) { var t = s.replace(/[^\d.,]/g, ''); return t.indexOf(',') < 0 && /^0?\.\d*$/.test(t) ? s.replace('.', ',') : s; };
+  function limpio(raw) {
+    var s = String(raw).replace(/[^\d.,]/g, '').replace(/\./g, '');
+    var c = s.indexOf(','), ent = c < 0 ? s : s.slice(0, c), dec = c < 0 ? null : s.slice(c + 1).replace(/,/g, '');
+    ent = ent.replace(/^0+(?=\d)/, '');
+    if (dec !== null && ent === '') ent = '0';
+    ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return dec === null ? ent : ent + ',' + dec;
+  }
+  function formatear(el) {
+    var v = puntoDecimal(el.value), p = el.selectionStart == null ? v.length : el.selectionStart, n = cuenta(v, p), nuevo = limpio(v);
+    if (nuevo === el.value) return;
+    el.value = nuevo;
+    var q = 0; while (q < nuevo.length && cuenta(nuevo, q) < n) q++;
+    if (document.activeElement === el) try { el.setSelectionRange(q, q); } catch (e) {}
+  }
+  window.fclMiles = formatear;
+  /* Borrar sobre un punto de miles borra el dígito de al lado */
+  window.addEventListener('beforeinput', function (e) {
+    var el = e.target; if (!esMiles(el) || el.selectionStart !== el.selectionEnd) return;
+    var v = el.value, p = el.selectionStart, i = -1;
+    if (e.inputType === 'deleteContentBackward' && v[p - 1] === '.' && p >= 2) i = p - 2;
+    else if (e.inputType === 'deleteContentForward' && v[p] === '.' && p + 1 < v.length) i = p + 1;
+    if (i < 0) return;
+    e.preventDefault();
+    el.value = v.slice(0, i) + v.slice(i + 1);
+    var q = e.inputType === 'deleteContentBackward' ? i : p; el.setSelectionRange(q, q);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+  /* Se corre antes que las cuentas de la página, así ya leen el número bien escrito */
+  window.addEventListener('input', function (e) { if (esMiles(e.target)) formatear(e.target); }, true);
+  document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('input[data-miles]').forEach(formatear); });
+})();
+</script></head>
 <body>
 <header class="fclh"><div class="fclh-in"><a class="fclh-brand" href="../" aria-label="Finanzas con Lucas, inicio"><span class="fclh-mark"><svg viewBox="0 0 100 100" width="25" height="25" aria-hidden="true"><path d="M20 10 V80 H90" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="square"/><path d="M44 58 L60 42 L70 50 L90 24" fill="none" stroke="#6FA0FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="8" fill="#6FA0FF"/></svg></span><span class="fclh-word">Finanzas <span>con</span> Lucas<small>Herramientas para mejorar tus finanzas</small></span></a><nav aria-label="Principal"><a class="fclh-todas" href="../" aria-label="Todas las herramientas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="t-larga">Todas las herramientas</span><span class="t-corta">Todas</span></a><a class="ig-pill" href="https://www.instagram.com/lucasbergia.fin/" target="_blank" rel="noopener noreferrer"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.1" fill="white"/></svg></span><span class="ig-label">Seguime<small>@LucasBergia.Fin</small></span></a></nav></div></header>
 <main>
@@ -138,7 +178,7 @@ td.g,th.g{text-align:left}tr.sel td{font-weight:800;background:var(--soft)}
 .prop .acc{display:flex;gap:10px;flex-wrap:wrap}.prop a,.prop button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:11px;font:800 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:0}.prop a{background:#0E7A41;color:#fff}.prop a:hover{background:#0B6636}.prop button{background:#fff;color:#070B2E}
 #planPrint{display:none}
 @media print{body>*:not(#planPrint){display:none!important}body{background:#fff!important;background-image:none!important;animation:none!important}#planPrint{display:block;color:#070B2E;font:13px/1.55 Manrope,sans-serif}
-#planPrint h1{font:800 24px 'Bricolage Grotesque',sans-serif;margin:8px 0 4px}#planPrint table{width:100%;border-collapse:collapse;margin:10px 0}#planPrint td,#planPrint th{border-bottom:1px solid #D3DCF7;padding:6px;text-align:right}#planPrint td:first-child,#planPrint th:first-child{text-align:left}}</style><label class="f" for="saldo">Saldo del resumen</label><input id="saldo" type="text" inputmode="decimal" autocomplete="off" value="500.000"><label class="f" for="tna">Tasa de financiación (TNA %)<small>Figura en tu resumen como TNA de financiación. El 85 es sólo un ejemplo: poné la tuya</small></label><input id="tna" type="text" inputmode="decimal" autocomplete="off" value="85"><label class="f" for="min">Pago mínimo (% del saldo)<small>Cada banco lo calcula a su manera; revisá tu resumen</small></label><input id="min" type="text" inputmode="decimal" autocomplete="off" value="10"><label class="f" for="piso">Pago mínimo en pesos<small>Lo menos que se paga por mes mientras quede saldo</small></label><input id="piso" type="text" inputmode="decimal" autocomplete="off" value="10.000"><label class="f" for="iva">IVA sobre los intereses (%)</label><input id="iva" type="text" inputmode="decimal" autocomplete="off" value="21"><label class="f">¿En cuántos meses querés salir de la deuda?</label><div class="seg3" role="group" aria-label="Plazo del plan" id="plazo"><button type="button" data-v="3" aria-pressed="false">3 meses</button><button type="button" data-v="6" aria-pressed="true">6 meses</button><button type="button" data-v="12" aria-pressed="false">12 meses</button><button type="button" data-v="18" aria-pressed="false">18 meses</button></div><label class="f" for="tpp">Tasa de un préstamo personal (TNA %)<small>Arranca con el promedio que informa el Banco Central; si tenés una oferta de tu banco, poné esa</small></label><input id="tpp" type="text" inputmode="decimal" autocomplete="off" value="62,7"><div id="err" class="err" role="alert" hidden></div></div>
+#planPrint h1{font:800 24px 'Bricolage Grotesque',sans-serif;margin:8px 0 4px}#planPrint table{width:100%;border-collapse:collapse;margin:10px 0}#planPrint td,#planPrint th{border-bottom:1px solid #D3DCF7;padding:6px;text-align:right}#planPrint td:first-child,#planPrint th:first-child{text-align:left}}</style><label class="f" for="saldo">Saldo del resumen</label><input id="saldo" data-miles type="text" inputmode="decimal" autocomplete="off" value="500.000"><label class="f" for="tna">Tasa de financiación (TNA %)<small>Figura en tu resumen como TNA de financiación. El 85 es sólo un ejemplo: poné la tuya</small></label><input id="tna" type="text" inputmode="decimal" autocomplete="off" value="85"><label class="f" for="min">Pago mínimo (% del saldo)<small>Cada banco lo calcula a su manera; revisá tu resumen</small></label><input id="min" type="text" inputmode="decimal" autocomplete="off" value="10"><label class="f" for="piso">Pago mínimo en pesos<small>Lo menos que se paga por mes mientras quede saldo</small></label><input id="piso" data-miles type="text" inputmode="decimal" autocomplete="off" value="10.000"><label class="f" for="iva">IVA sobre los intereses (%)</label><input id="iva" type="text" inputmode="decimal" autocomplete="off" value="21"><label class="f">¿En cuántos meses querés salir de la deuda?</label><div class="seg3" role="group" aria-label="Plazo del plan" id="plazo"><button type="button" data-v="3" aria-pressed="false">3 meses</button><button type="button" data-v="6" aria-pressed="true">6 meses</button><button type="button" data-v="12" aria-pressed="false">12 meses</button><button type="button" data-v="18" aria-pressed="false">18 meses</button></div><label class="f" for="tpp">Tasa de un préstamo personal (TNA %)<small>Arranca con el promedio que informa el Banco Central; si tenés una oferta de tu banco, poné esa</small></label><input id="tpp" type="text" inputmode="decimal" autocomplete="off" value="62,7"><div id="err" class="err" role="alert" hidden></div></div>
     <div class="card" id="res"><h3>Resultado</h3><div class="kpis" id="k"></div><div class="verd" id="v"></div><div class="bloque"><h4>Tu plan para salir</h4><p id="planTxt"></p><div class="scroll"><table><thead><tr><th class="g">Plan</th><th>Pago por mes</th><th>Intereses e IVA</th><th id="thAh">Ahorro frente al mínimo</th></tr></thead><tbody id="tp"></tbody></table></div></div><div class="bloque"><h4>¿Y si la pasás a un préstamo personal?</h4><p id="ppTxt"></p></div><div class="prop"><h4>Armemos juntos tu plan</h4><p><b style="color:#fff">La primera revisión de tu deuda es sin cargo.</b> Con tus números te ayudo a:</p><ul><li>Decidir qué deuda cancelar primero si tenés más de una tarjeta o préstamo.</li><li>Ver si refinanciar te sale más barato y con qué condiciones.</li><li>Ordenar el presupuesto del mes para que la deuda no vuelva a crecer.</li></ul><div class="acc"><a id="waPlan" href="#" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>Quiero mi revisión sin cargo</a><button type="button" id="bPrint">Descargar mi plan en PDF</button></div></div><details class="mes" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent);min-height:44px;display:flex;align-items:center">Ver mes a mes pagando sólo el mínimo</summary><div class="scroll"><table><thead><tr><th>Mes</th><th>Interés + IVA</th><th>Pago</th><th>Saldo</th></tr></thead><tbody id="t"></tbody></table></div></details><div class="nota" id="nota">Supuestos: no hacés compras nuevas, el interés mensual es la TNA dividida 12 y el IVA se aplica sobre el interés. El banco puede sumar otros cargos (seguro, sellos, mantenimiento). Los ahorros en pesos de hoy descuentan la inflación esperada del Banco Central (REM): un peso que pagás dentro de un año vale menos que uno de hoy.</div><div id="planPrint"></div></div>
   </div>
   <a class="irres oculto" id="irres" href="#res"><span id="irresLbl">Ver resultado</span><b id="irresTxt"></b></a>
