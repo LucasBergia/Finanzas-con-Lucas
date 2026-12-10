@@ -171,7 +171,7 @@ def meta(carpeta, a):
     url = URL + (carpeta + '/' if carpeta else '')
     tit = ('Finanzas con Lucas · ' + a['titulo']) if carpeta else 'Finanzas con Lucas · Herramientas para mejorar tus finanzas'
     d = html.escape(a['desc'], quote=True)
-    return (f'<!--fcl-meta--><meta name="theme-color" content="#070B2E"><link rel="canonical" href="{url}">'
+    return (f'<!--fcl-meta--><meta name="author" content="Lucas Bergia"><meta name="theme-color" content="#070B2E"><link rel="canonical" href="{url}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR">'
             f'<meta property="og:title" content="{html.escape(tit, quote=True)}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}">'
             f'<meta property="og:image" content="{url}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'

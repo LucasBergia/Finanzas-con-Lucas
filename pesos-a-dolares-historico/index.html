@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-si
 .fcl-contacto .fc-qr span{display:block;font-size:10.5px;font-weight:700;color:#070B2E;line-height:1.3;margin-top:5px}
 @media (max-width:600px){.fcl-contacto .fc-qr{display:none}}
 </style>
-<!--fcl-meta--><meta name="theme-color" content="#070B2E"><link rel="canonical" href="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/"><meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR"><meta property="og:title" content="Finanzas con Lucas · Pesos de antes, en dólares"><meta property="og:description" content="Convertí un monto en pesos de cualquier fecha a dólares MEP y oficial, y llevalo a pesos de hoy."><meta property="og:url" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/"><meta property="og:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/og.png"><!--/fcl-meta--><style id="fcl-marca">
+<!--fcl-meta--><meta name="author" content="Lucas Bergia"><meta name="theme-color" content="#070B2E"><link rel="canonical" href="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/"><meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Lucas"><meta property="og:locale" content="es_AR"><meta property="og:title" content="Finanzas con Lucas · Pesos de antes, en dólares"><meta property="og:description" content="Convertí un monto en pesos de cualquier fecha a dólares MEP y oficial, y llevalo a pesos de hoy."><meta property="og:url" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/"><meta property="og:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lucasbergia.github.io/Finanzas-con-Lucas/pesos-a-dolares-historico/og.png"><!--/fcl-meta--><style id="fcl-marca">
 .fclh{position:sticky;top:0;z-index:20;background:rgba(7,11,46,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #23307A;color:#FFFFFF}
 .fclh-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 20px}
 .fclh-brand{display:flex;align-items:center;gap:11px;min-height:44px;text-decoration:none;color:#FFFFFF}
@@ -164,6 +164,47 @@ footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-si
   /* Se corre antes que las cuentas de la página, así ya leen el número bien escrito */
   window.addEventListener('input', function (e) { if (esMiles(e.target)) formatear(e.target); }, true);
   document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('input[data-miles]').forEach(formatear); });
+})();
+</script><script id="fcl-version">
+/* Recarga sola cuando se publica una versión nueva, sin perder lo cargado (ver _herramientas/version.py) */
+(function () {
+  var V = 'becf18692e68', U = '../version.json', K = 'fcl-campos:' + location.pathname, ultimaTecla = 0;
+  if (!/^https?:$/.test(location.protocol)) return;
+  addEventListener('input', function () { ultimaTecla = Date.now(); }, true);
+  function grupoActivo(g) { var hs = Array.prototype.slice.call(g.children); for (var i = 0; i < hs.length; i++) if (hs[i].getAttribute('aria-pressed') === 'true' || hs[i].classList.contains('active')) return i; return -1; }
+  function guardar() {
+    var d = { campos: {}, grupos: {} };
+    document.querySelectorAll('input[id],select[id],textarea[id]').forEach(function (el) {
+      if (/^(file|password|hidden|button|submit)$/.test(el.type)) return;
+      d.campos[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
+    document.querySelectorAll('[id]').forEach(function (g) { if (g.querySelector(':scope > button')) { var i = grupoActivo(g); if (i >= 0) d.grupos[g.id] = i; } });
+    d.scroll = scrollY;
+    try { sessionStorage.setItem(K, JSON.stringify(d)); } catch (e) {}
+  }
+  function restaurar() {
+    var d; try { d = JSON.parse(sessionStorage.getItem(K) || 'null'); sessionStorage.removeItem(K); } catch (e) {}
+    if (location.search.indexOf('v=') >= 0) try { var u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(null, '', u.href); } catch (e) {}
+    if (!d) return;
+    Object.keys(d.grupos || {}).forEach(function (id) { var g = document.getElementById(id), b = g && g.children[d.grupos[id]]; if (b && grupoActivo(g) !== d.grupos[id]) b.click(); });
+    Object.keys(d.campos || {}).forEach(function (id) { var el = document.getElementById(id); if (!el) return;
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked !== d.campos[id]) { el.checked = d.campos[id]; el.dispatchEvent(new Event('change', { bubbles: true })); } return; }
+      if (el.value === d.campos[id]) return;
+      el.value = d.campos[id]; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    if (d.scroll) scrollTo(0, d.scroll);
+  }
+  function chequear() {
+    fetch(U + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.v || j.v === V) return;
+      if (Date.now() - ultimaTecla < 8000) return;           /* está escribiendo: se prueba en el próximo chequeo */
+      var ya = sessionStorage.getItem('fcl-intento');         /* si el servidor todavía da la versión vieja, no insistir enseguida */
+      if (ya && ya.split('|')[0] === j.v && Date.now() - +ya.split('|')[1] < 120000) return;
+      sessionStorage.setItem('fcl-intento', j.v + '|' + Date.now());
+      guardar();
+      var u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.href);
+    }).catch(function () {});
+  }
+  addEventListener('DOMContentLoaded', function () { restaurar(); chequear(); setInterval(chequear, 60000); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') chequear(); });
 })();
 </script></head>
 <body>

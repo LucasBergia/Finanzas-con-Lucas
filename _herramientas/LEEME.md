@@ -15,6 +15,7 @@ sh _herramientas/build.sh
 - `contacto.py`: bloque de WhatsApp con QR y el mensaje de cada app.
 - `numeros.py`: pone los puntos de miles mientras se escribe en los campos de montos de todas las apps. Un campo de montos nuevo se suma en su lista `MILES` (o con `data-miles` en el HTML).
 - `marca_apps.py`: encabezado, pie, Bianca pregunta, metadatos y tarjetas del inicio.
+- `version.py`: guarda la versión del sitio en `version.json`. Quien tiene una herramienta abierta recibe los cambios solo, en menos de un minuto, sin perder lo que había cargado.
 - `og.py`: imágenes para compartir (usa el Chrome instalado).
 
 Datos que se cargan solos, en cada visita:

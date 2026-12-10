@@ -8,4 +8,4 @@ for c in "$PYTHON" python3 python py "$LOCALAPPDATA/Programs/Python/Python312/py
   [ -n "$c" ] && "$c" -c 'import sys' >/dev/null 2>&1 && PY="$c" && break
 done
 [ -n "$PY" ] || { echo "No encontré Python instalado"; exit 1; }
-"$PY" gen.py >/dev/null; "$PY" gen2.py; "$PY" gen3.py; "$PY" vivo.py >/dev/null; "$PY" marca_apps.py >/dev/null; "$PY" og.py >/dev/null; echo listo
+"$PY" gen.py >/dev/null; "$PY" gen2.py; "$PY" gen3.py; "$PY" vivo.py >/dev/null; "$PY" marca_apps.py >/dev/null; "$PY" og.py >/dev/null; "$PY" version.py; echo listo
