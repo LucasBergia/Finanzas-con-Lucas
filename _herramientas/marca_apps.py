@@ -49,7 +49,7 @@ ICONOS = {  # trazos simples, blanco sobre el cuadrado azul de la marca
 APPS.update({
  'mis-finanzas': dict(titulo='Mis finanzas', og='Tus gastos, tus tarjetas y tus inversiones', icono='finanzas', card='Gastos del mes, cuotas de la tarjeta e inversiones con resultado en pesos y en dólares, y el mapa de tu cartera.',
    desc='Ordená tus gastos del mes, las cuotas de la tarjeta y tus inversiones, con el resultado en pesos y en dólares y un mapa de tu cartera.',
-   faq=[('¿Dónde se guardan mis datos?', 'Sólo en el navegador que estás usando: no se envían a ningún servidor y nadie más los ve. Si borrás los datos de navegación o cambiás de dispositivo se pierden, por eso conviene descargar una copia de vez en cuando.'),
+   faq=[('¿Dónde se guardan mis datos?', 'Sólo en el navegador que estás usando: no se envían a ningún servidor y nadie más los ve. Si borrás los datos de navegación o cambiás de dispositivo se pierden, por eso conviene tocar Guardar copia de vez en cuando. Con Recuperar copia los volvés a cargar en otro celular o computadora.'),
         ('¿Cómo calcula si gano en dólares?', 'Pasa cada compra y cada venta a dólares con el dólar MEP de ese día, y compara con lo que vale tu tenencia hoy al MEP actual. Así ves si le ganaste al dólar, no sólo a los pesos.'),
         ('¿La app me dice qué comprar o vender?', 'No. Ordena lo que hiciste y mide cómo te fue. Las decisiones son tuyas; si querés que lo veamos juntos, escribime.')]),
  'rendimiento-real': dict(titulo='Rendimiento contra inflación y dólar', og='¿Le ganaste a la inflación y al dólar?', icono='balanza', card='Si tu inversión le ganó a la inflación de INDEC y al dólar MEP, con datos que se actualizan solos.',

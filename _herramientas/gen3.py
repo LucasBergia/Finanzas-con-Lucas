@@ -49,6 +49,17 @@ td input.manual{width:110px;min-height:36px;padding:6px 8px;font-size:13px;text-
 .escala{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}.escala i{display:block;width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,#B8362F,#4A5066,#157A45)}
 .seg3{display:flex;gap:6px;flex-wrap:wrap}.seg3 button{min-height:40px;padding:7px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:700 12.5px Manrope,sans-serif;cursor:pointer}.seg3 button[aria-pressed=true]{background:#1730F5;border-color:#1730F5;color:#fff}
 .kpi.ok small,.kpi.bad small{color:var(--muted)}
+.local{display:block}.local .bloq{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:8px 0}.local .bloq+.bloq{border-top:1px solid var(--border)}
+.local .bt{min-width:150px;font:800 13px Manrope,sans-serif;color:var(--text)}.btn.peligro{color:var(--bad);border-color:var(--bad)}.btn.peligro:hover{background:var(--bad-soft)}
+.local .msg{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:13.5px;line-height:1.55}.local .msg.mal{border-color:var(--bad)}.local .msg ul{margin:6px 0 0;padding-left:18px}
+details.guia{border:1px solid var(--border);border-radius:12px;padding:0 16px;margin-bottom:14px;background:var(--surface)}
+details.guia summary{cursor:pointer;min-height:50px;display:flex;align-items:center;font:800 15px Manrope,sans-serif;color:var(--accent)}
+.guia-in{padding-bottom:12px;font-size:14px;line-height:1.6}.guia-in h4{font:800 15px 'Bricolage Grotesque',sans-serif;margin:14px 0 4px}.guia-in ol,.guia-in ul{margin:4px 0 8px;padding-left:20px}.guia-in li{margin-bottom:4px}.guia-in p{margin:6px 0}
+.ejbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:12px;background:#070B2E;color:#fff;font-size:14px;line-height:1.5}.ejbar[hidden]{display:none}.ejbar div{flex:1;min-width:220px}
+td .x{min-width:auto;min-height:36px;padding:4px 10px;border:1px solid var(--border);font-size:12.5px;font-weight:700;font-family:Manrope,sans-serif;white-space:nowrap}
+td input.dia{width:58px;min-height:36px;padding:6px 8px;font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:14px;align-items:center;max-width:calc(100% - 24px);padding:12px 14px 12px 18px;border-radius:12px;background:#070B2E;color:#fff;font:600 14px Manrope,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}.toast[hidden]{display:none}
+.toast button{min-height:40px;padding:6px 14px;border-radius:9px;border:0;background:#fff;color:#070B2E;font:800 13.5px Manrope,sans-serif;cursor:pointer}
 '''
 
 def campo2(id, etiqueta, valor='', ayuda='', modo='decimal', ph=''):
@@ -62,8 +73,34 @@ def fch(id, etiqueta, tipo='date'):
 CLASES = [('cedear', 'CEDEAR'), ('accion', 'Acción argentina'), ('bono', 'Bono'), ('on', 'Obligación negociable'), ('letra', 'Letra'), ('cripto', 'Cripto'), ('fci', 'Fondo común (FCI)'), ('otro', 'Otro')]
 
 BODY = f'''
-<div class="local" id="aviso"><div><b>Tus datos quedan guardados sólo en este navegador.</b> Nadie más los ve. Descargá una copia de vez en cuando; cuando esté lista la cuenta con usuario y contraseña, vas a poder pasarlos a la nube.</div>
-<div class="acciones"><button class="btn" id="bExp" type="button">Descargar copia</button><label class="btn" for="fImp">Cargar copia</label><input id="fImp" type="file" accept="application/json" hidden><button class="btn" id="bEj" type="button">Ver con un ejemplo</button></div></div>
+<div class="ejbar" id="ejBar" hidden><div><b>Estás viendo datos de ejemplo.</b> Cuando quieras empezar con los tuyos, borralos con este botón.</div><button class="btn pri" id="bSalirEj" type="button">Borrar el ejemplo y empezar</button></div>
+<details class="guia" id="guia"><summary>Cómo funciona y qué archivos podés cargar</summary>
+ <div class="guia-in">
+ <ol class="pasos">
+  <li><b>Gastos del mes.</b> Cargá tus ingresos y gastos de a uno, o muchos juntos con una planilla.</li>
+  <li><b>Tarjetas.</b> Primero agregá la tarjeta con el día de cierre y de vencimiento del resumen. Después cargá cada compra con sus cuotas: las cuotas aparecen solas en los meses en que las pagás.</li>
+  <li><b>Inversiones.</b> Cargá cada compra o venta: especie, cantidad y precio. Los precios de hoy se buscan solos y ves si ganás o perdés, en pesos y en dólares.</li>
+  <li><b>Resumen.</b> Todo junto, mes por mes.</li>
+ </ol>
+ <p><b>¿Te equivocaste?</b> Cada fila tiene un botón <b>Borrar</b>. Borrala y cargala de nuevo. Si borraste algo sin querer, tocá <b>Deshacer</b> en el aviso que aparece abajo.</p>
+ <h4>Qué archivos podés cargar</h4>
+ <ul>
+  <li><b>Una planilla de Excel o de Google Sheets</b> (archivo .xlsx o .csv) para cargar muchos datos juntos. Bajá el modelo de lo que quieras cargar, borrá las filas de ejemplo, completá con lo tuyo sin cambiar los títulos de las columnas y subilo con <b>Cargar planilla</b>. Las fechas van como 15/12/2026 y los montos como 1.500.000 o 1500000.</li>
+  <li><b>Tu copia de seguridad</b> (archivo .json). Es el archivo que se descarga con <b>Guardar copia</b>. Sirve para pasar tus datos a otro celular o computadora, o para recuperarlos. No hace falta abrirlo.</li>
+  <li>No se pueden cargar resúmenes del banco en PDF ni capturas de pantalla.</li>
+ </ul>
+ <p class="nota">Categorías de gastos: Vivienda y alquiler, Servicios, Supermercado, Transporte, Salud, Educación, Salidas y comida, Ropa, Suscripciones, Impuestos, Deudas y préstamos u Otros. De ingresos: Sueldo, Honorarios, Alquileres cobrados u Otros ingresos. Si escribís otra, queda en Otros. Tipo de activo: CEDEAR, Acción, Bono, ON, Letra, Cripto, FCI u Otro. Moneda: Pesos o Dólares.</p>
+ <h4>Dónde quedan tus datos</h4>
+ <p>Sólo en este navegador: nadie más los ve. Si borrás los datos de navegación o cambiás de celular se pierden, por eso conviene guardar una copia de vez en cuando.</p>
+ </div>
+</details>
+<div class="local" id="aviso">
+ <div class="bloq"><span class="bt">Empezar</span><div class="acciones"><button class="btn" id="bEj" type="button">Ver con un ejemplo</button></div></div>
+ <div class="bloq"><span class="bt">Cargar muchos juntos</span><div class="acciones"><button class="btn" type="button" data-modelo="gastos">Modelo de gastos</button><button class="btn" type="button" data-modelo="tarjetas">Modelo de tarjetas</button><button class="btn" type="button" data-modelo="inversiones">Modelo de inversiones</button><label class="btn pri" for="fPla">Cargar planilla</label><input id="fPla" type="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div></div>
+ <div class="bloq"><span class="bt">Copia de seguridad</span><div class="acciones"><button class="btn" id="bExp" type="button">Guardar copia</button><label class="btn" for="fImp">Recuperar copia</label><input id="fImp" type="file" accept=".json,application/json" hidden><button class="btn peligro" id="bBorrarTodo" type="button">Borrar todos mis datos</button></div></div>
+ <div class="msg" id="msgDatos" role="status" aria-live="polite" hidden></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastTxt"></span><button type="button" id="toastDeshacer">Deshacer</button></div>
 <div class="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" id="tab-res" aria-controls="p-res" aria-selected="true">Resumen</button>
  <button role="tab" id="tab-gas" aria-controls="p-gas" aria-selected="false" tabindex="-1">Gastos del mes</button>
@@ -114,7 +151,7 @@ BODY = f'''
   </div>
  </div>
  <div class="card"><h3>Lo que vas a pagar de tarjeta</h3><div class="scroll"><table><thead id="hProy"></thead><tbody id="tProy"></tbody></table></div><p class="nota">Cada cuota se asigna al resumen según el día de cierre de la tarjeta y se paga en el vencimiento siguiente. No incluye intereses, impuestos ni cargos del resumen.</p></div>
- <div class="card"><h3>Compras con cuotas pendientes</h3><div class="scroll"><table><thead><tr><th class="g">Compra</th><th class="g">Tarjeta</th><th>Cuota</th><th>Valor cuota</th><th>Falta pagar</th><th><span class="sr">Borrar</span></th></tr></thead><tbody id="tCon"></tbody></table></div></div>
+ <div class="card"><h3>Tus compras con tarjeta</h3><div class="scroll"><table><thead><tr><th class="g">Compra</th><th class="g">Tarjeta</th><th>Cuota</th><th>Valor cuota</th><th>Falta pagar</th><th><span class="sr">Borrar</span></th></tr></thead><tbody id="tCon"></tbody></table></div></div>
 </section>
 
 <section class="panel" id="p-inv" role="tabpanel" aria-labelledby="tab-inv" hidden>
@@ -132,8 +169,8 @@ BODY = f'''
   <div class="form-pie"><button class="btn pri" id="bOp" type="button">Agregar operación</button><span class="ok-msg" id="okOp" aria-live="polite"></span></div>
   <div class="err" id="errOp" role="alert" hidden></div>
  </div>
- <div class="card"><h3>Tenencias</h3><div class="scroll"><table><thead><tr><th class="g">Especie</th><th>Cantidad</th><th>Precio promedio</th><th>Precio hoy</th><th>Valor hoy</th><th>Resultado en $</th><th>Resultado en US$</th><th>Peso</th></tr></thead><tbody id="tTen"></tbody></table></div><p class="nota" id="notaTen"></p></div>
- <div class="card"><h3>Ventas y resultado realizado</h3><div class="scroll"><table><thead><tr><th class="g">Fecha</th><th class="g">Especie</th><th>Cantidad</th><th>Precio de venta</th><th>Resultado en $</th><th>Resultado en US$</th></tr></thead><tbody id="tVen"></tbody></table></div></div>
+ <div class="card"><h3>Tenencias</h3><div class="scroll"><table><thead><tr><th class="g">Especie</th><th>Cantidad</th><th>Precio promedio</th><th>Precio hoy</th><th>Valor hoy</th><th>Resultado en $</th><th>Resultado en US$</th><th>Peso</th><th><span class="sr">Borrar</span></th></tr></thead><tbody id="tTen"></tbody></table></div><p class="nota" id="notaTen"></p></div>
+ <div class="card"><h3>Ventas y resultado realizado</h3><div class="scroll"><table><thead><tr><th class="g">Fecha</th><th class="g">Especie</th><th>Cantidad</th><th>Precio de venta</th><th>Resultado en $</th><th>Resultado en US$</th><th><span class="sr">Borrar</span></th></tr></thead><tbody id="tVen"></tbody></table></div></div>
  <div class="card"><h3>Todas las operaciones</h3><div class="scroll"><table><thead><tr><th class="g">Fecha</th><th class="g">Operación</th><th class="g">Especie</th><th>Cantidad</th><th>Precio</th><th class="g">Broker</th><th class="g">Cartera</th><th><span class="sr">Borrar</span></th></tr></thead><tbody id="tOps"></tbody></table></div></div>
 </section>
 '''
@@ -161,7 +198,7 @@ const cls = v => v > 0.00001 ? 'pos' : v < -0.00001 ? 'neg' : '';
 /* ── Datos guardados ── */
 let S = { movs: [], tarjetas: [], consumos: [], ops: [], manual: {} };
 function cargar() { try { const d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (d) S = Object.assign(S, d); } catch (e) {} }
-function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { $('aviso').querySelector('div').innerHTML = '<b>No se pudo guardar en este navegador.</b> Descargá una copia para no perder lo que cargaste.'; } }
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) { msg('<b>No se pudo guardar en este navegador.</b> Tocá <b>Guardar copia</b> para no perder lo que cargaste.', true); } }
 
 /* ── Mercado ── */
 let MEP = null, PRECIOS = {}, CRIPTO = {}, precioHora = null;
@@ -244,7 +281,7 @@ function posiciones(filtro) {
     if (o.tipo === 'compra') { p.q += o.cantidad; p.cARS += brutoARS + comARS; p.cUSD += (brutoARS + comARS) / m; }
     else { if (o.cantidad > p.q + 1e-9) { avisos.push(`La venta de ${o.cantidad} ${o.especie} del ${fCorta(o.fecha)} supera lo que tenías (${nf(p.q, 4)}).`); return; }
       const parte = o.cantidad / p.q, cA = p.cARS * parte, cU = p.cUSD * parte, nA = brutoARS - comARS, nU = nA / m;
-      ventas.push({ fecha: o.fecha, especie: o.especie, q: o.cantidad, precio: o.precio, moneda: o.moneda, rARS: nA - cA, rUSD: nU - cU, pARS: (nA - cA) / cA, pUSD: (nU - cU) / cU });
+      ventas.push({ id: o.id, fecha: o.fecha, especie: o.especie, q: o.cantidad, precio: o.precio, moneda: o.moneda, rARS: nA - cA, rUSD: nU - cU, pARS: (nA - cA) / cA, pUSD: (nU - cU) / cU });
       p.rARS += nA - cA; p.rUSD += nU - cU; p.cARS -= cA; p.cUSD -= cU; p.q -= o.cantidad; }
   });
   const m1 = mepHoy(), lista = [];
@@ -323,21 +360,22 @@ function kpisMes(r) { return `<div class="kpi"><span>Ingresos</span><b>${plata(r
 function filtro() { return { bro: $('fBro').value, car: $('fCar').value }; }
 function opciones(id, vals, todos) { const el = $(id), v = el.value; el.innerHTML = (todos ? `<option value="">${todos}</option>` : '') + vals.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); if ([...el.options].some(o => o.value === v)) el.value = v; }
 function todo() {
+  $('ejBar').hidden = !S.ejemplo;
   opciones('fBro', [...new Set(S.ops.map(o => o.broker).filter(Boolean))].sort(), 'Todos'); opciones('fCar', [...new Set(S.ops.map(o => o.cartera).filter(Boolean))].sort(), 'Todas');
   opciones('cTar', S.tarjetas.map(t => t.nombre)); [...$('cTar').options].forEach((o, i) => o.value = S.tarjetas[i].id);
   const ym = $('mesRes').value, rm = resumenMes(ym); $('kRes').innerHTML = kpisMes(rm); $('catRes').innerHTML = barras(rm.cats);
   const yg = $('mesGas').value, rg = resumenMes(yg); $('kGas').innerHTML = kpisMes(rg); $('catGas').innerHTML = barras(rg.cats);
   const filas = rg.movs.map(m => ({ f: m.fecha, cat: m.cat, det: m.det, monto: m.tipo === 'ingreso' ? m.monto : -m.monto, id: m.id })).concat(rg.cuo.map(x => ({ f: null, cat: x.c.cat, det: `${x.c.det || 'Compra'} (cuota ${x.k + 1} de ${x.c.cuotas}, ${(S.tarjetas.find(t => t.id === x.c.tarjeta) || {}).nombre || 'tarjeta'})`, monto: -x.monto })));
-  $('tMov').innerHTML = filas.length ? filas.sort((a, b) => (b.f || '') < (a.f || '') ? -1 : 1).map(r => `<tr><td class="g">${r.f ? fCorta(r.f) : 'Tarjeta'}</td><td class="g">${esc(r.cat)}</td><td class="g">${esc(r.det)}</td><td class="${cls(r.monto)}">${plata(r.monto)}</td><td>${r.id ? `<button class="x" data-borrar="movs" data-id="${r.id}" aria-label="Borrar movimiento">×</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="5" class="g">Sin movimientos en este mes.</td></tr>';
+  $('tMov').innerHTML = filas.length ? filas.sort((a, b) => (b.f || '') < (a.f || '') ? -1 : 1).map(r => `<tr><td class="g">${r.f ? fCorta(r.f) : 'Tarjeta'}</td><td class="g">${esc(r.cat)}</td><td class="g">${esc(r.det)}</td><td class="${cls(r.monto)}">${plata(r.monto)}</td><td>${r.id ? `<button class="x" data-borrar="movs" data-id="${r.id}" aria-label="Borrar movimiento">Borrar</button>` : ''}</td></tr>`).join('') : '<tr><td colspan="5" class="g">Sin movimientos en este mes.</td></tr>';
   // tarjetas
-  $('listaTar').innerHTML = S.tarjetas.length ? '<table><tbody>' + S.tarjetas.map(t => `<tr><td class="g"><b>${esc(t.nombre)}</b></td><td class="g">cierra el ${t.cierre}, vence el ${t.vence}</td><td><button class="x" data-borrar="tarjetas" data-id="${t.id}" aria-label="Borrar tarjeta ${esc(t.nombre)}">×</button></td></tr>`).join('') + '</tbody></table>' : '<div class="vacio">Agregá tus tarjetas con el día de cierre y de vencimiento del resumen.</div>';
+  $('listaTar').innerHTML = S.tarjetas.length ? '<table><tbody>' + S.tarjetas.map(t => `<tr><td class="g"><b>${esc(t.nombre)}</b></td><td class="g">cierra el <input class="dia" data-tar="${t.id}" data-campo="cierre" inputmode="numeric" value="${t.cierre}" aria-label="Día de cierre de ${esc(t.nombre)}">, vence el <input class="dia" data-tar="${t.id}" data-campo="vence" inputmode="numeric" value="${t.vence}" aria-label="Día de vencimiento de ${esc(t.nombre)}"></td><td><button class="x" data-borrar="tarjetas" data-id="${t.id}" aria-label="Borrar tarjeta ${esc(t.nombre)}">Borrar</button></td></tr>`).join('') + '</tbody></table>' : '<div class="vacio">Agregá tus tarjetas con el día de cierre y de vencimiento del resumen.</div>';
   if (!S.tarjetas.length) $('altaTar').open = true;
   const m0 = mesDe(hoyIso()), meses = [0, 1, 2, 3, 4, 5].map(k => sumMes(m0, k));
   $('hProy').innerHTML = '<tr><th class="g">Tarjeta</th>' + meses.map(m => `<th>${mesCorto(m)}</th>`).join('') + '</tr>';
   const fila = id => meses.map(m => cuotasDelMes(m).filter(x => !id || x.c.tarjeta === id).reduce((s, x) => s + x.monto, 0));
   $('tProy').innerHTML = S.tarjetas.length ? S.tarjetas.map(t => `<tr><td class="g">${esc(t.nombre)}</td>${fila(t.id).map(v => `<td>${v ? plata(v) : '-'}</td>`).join('')}</tr>`).join('') + `<tr class="top"><td class="g"><b>Total</b></td>${fila(null).map(v => `<td><b>${v ? plata(v) : '-'}</b></td>`).join('')}</tr>` : '<tr><td class="g">Sin tarjetas cargadas.</td></tr>';
-  const pend = S.consumos.map(c => { let pag = 0; for (let k = 0; k < c.cuotas; k++) if (mesPago(c, k) < m0) pag++; return { c, pag }; }).filter(x => x.pag < x.c.cuotas);
-  $('tCon').innerHTML = pend.length ? pend.map(({ c, pag }) => `<tr><td class="g">${esc(c.det || 'Compra')} <small style="color:var(--muted)">${fCorta(c.fecha)}</small></td><td class="g">${esc((S.tarjetas.find(t => t.id === c.tarjeta) || {}).nombre || '-')}</td><td>${pag + 1} de ${c.cuotas}</td><td>${plata(c.monto / c.cuotas)}</td><td>${plata(c.monto / c.cuotas * (c.cuotas - pag))}</td><td><button class="x" data-borrar="consumos" data-id="${c.id}" aria-label="Borrar compra">×</button></td></tr>`).join('') : '<tr><td colspan="6" class="g">No hay cuotas pendientes.</td></tr>';
+  const pend = S.consumos.map(c => { let pag = 0; for (let k = 0; k < c.cuotas; k++) if (mesPago(c, k) < m0) pag++; return { c, pag }; }).sort((a, b) => a.c.fecha < b.c.fecha ? 1 : -1);
+  $('tCon').innerHTML = pend.length ? pend.map(({ c, pag }) => `<tr><td class="g">${esc(c.det || 'Compra')} <small style="color:var(--muted)">${fCorta(c.fecha)}</small></td><td class="g">${esc((S.tarjetas.find(t => t.id === c.tarjeta) || {}).nombre || '-')}</td><td>${pag >= c.cuotas ? 'Pagada' : (pag + 1) + ' de ' + c.cuotas}</td><td>${plata(c.monto / c.cuotas)}</td><td>${pag >= c.cuotas ? '-' : plata(c.monto / c.cuotas * (c.cuotas - pag))}</td><td><button class="x" data-borrar="consumos" data-id="${c.id}" aria-label="Borrar compra">Borrar</button></td></tr>`).join('') : '<tr><td colspan="6" class="g">Todavía no cargaste compras con tarjeta.</td></tr>';
   // inversiones
   const R = posiciones(filtro()), m1 = mepHoy();
   const cA = R.lista.reduce((s, p) => s + p.cARS, 0), cU = R.lista.reduce((s, p) => s + p.cUSD, 0), conP = R.lista.filter(p => p.vARS != null);
@@ -354,11 +392,11 @@ function todo() {
     const hoyP = p.precio ? p.precio.ars / (CADA100[p.clase] ? 0.01 : 1) : null;
     return `<tr><td class="g"><b>${esc(p.especie)}</b><br><small style="color:var(--muted)">${CLASE[p.clase]}</small></td><td>${nf(p.q, p.q % 1 ? 4 : 0)}</td><td>${isFinite(ppc) ? plata(ppc) : 'sin dato'}</td>
      <td>${p.precio && p.precio.src === 'auto' ? plata(hoyP) : `<input class="manual" data-miles data-manual="${esc(p.especie)}" inputmode="decimal" aria-label="Precio de hoy de ${esc(p.especie)} en pesos" placeholder="precio $" value="${S.manual[p.especie] ? nf(S.manual[p.especie].p, 2) : ''}">`}</td>
-     <td>${p.vARS != null ? plata(p.vARS) : '-'}</td><td class="${cls(p.gARS)}">${p.gARS != null ? plata(p.gARS) + '<br><small>' + sig(p.pARS) + '</small>' : '-'}</td><td class="${cls(p.gUSD)}">${p.gUSD != null ? usd(p.gUSD) + '<br><small>' + sig(p.pUSD) + '</small>' : '-'}</td><td>${p.vARS ? pc(p.peso) : '-'}</td></tr>`; }).join('') : '<tr><td colspan="8" class="g">Todavía no cargaste operaciones.</td></tr>';
+     <td>${p.vARS != null ? plata(p.vARS) : '-'}</td><td class="${cls(p.gARS)}">${p.gARS != null ? plata(p.gARS) + '<br><small>' + sig(p.pARS) + '</small>' : '-'}</td><td class="${cls(p.gUSD)}">${p.gUSD != null ? usd(p.gUSD) + '<br><small>' + sig(p.pUSD) + '</small>' : '-'}</td><td>${p.vARS ? pc(p.peso) : '-'}</td><td><button class="x" data-borrar-esp="${esc(p.especie)}" aria-label="Borrar todas las operaciones de ${esc(p.especie)}">Borrar</button></td></tr>`; }).join('') : '<tr><td colspan="9" class="g">Todavía no cargaste operaciones.</td></tr>';
   $('notaTen').innerHTML = (faltaMep ? '<b style="color:var(--bad)">No pudimos traer el dólar MEP ni los precios de hoy (¿estás sin conexión?). Tus operaciones están guardadas: los valores y resultados aparecen cuando vuelva la conexión.</b><br>' : '') + (R.avisos.length ? '<b style="color:var(--bad)">' + R.avisos.map(esc).join(' ') + '</b><br>' : '') + 'Precios de acciones, CEDEARs, bonos, ON y letras: último operado en BYMA vía data912 (bonos, ON y letras se cotizan cada 100 nominales). Cripto: Binance en dólares, pasado a pesos al MEP. Fondos y otros activos: cargá el precio a mano en la columna Precio hoy. El resultado en dólares usa el dólar MEP del día de cada compra y venta.' + (precioHora ? ` Precios actualizados a las ${precioHora.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}.` : '');
-  $('tVen').innerHTML = R.ventas.length ? R.ventas.map(v => `<tr><td class="g">${fCorta(v.fecha)}</td><td class="g">${esc(v.especie)}</td><td>${nf(v.q, v.q % 1 ? 4 : 0)}</td><td>${v.moneda === 'USD' ? usd(v.precio) : plata(v.precio)}</td><td class="${cls(v.rARS)}">${plata(v.rARS)}<br><small>${sig(v.pARS)}</small></td><td class="${cls(v.rUSD)}">${usd(v.rUSD)}<br><small>${sig(v.pUSD)}</small></td></tr>`).join('') : '<tr><td colspan="6" class="g">Sin ventas todavía.</td></tr>';
+  $('tVen').innerHTML = R.ventas.length ? R.ventas.map(v => `<tr><td class="g">${fCorta(v.fecha)}</td><td class="g">${esc(v.especie)}</td><td>${nf(v.q, v.q % 1 ? 4 : 0)}</td><td>${v.moneda === 'USD' ? usd(v.precio) : plata(v.precio)}</td><td class="${cls(v.rARS)}">${plata(v.rARS)}<br><small>${sig(v.pARS)}</small></td><td class="${cls(v.rUSD)}">${usd(v.rUSD)}<br><small>${sig(v.pUSD)}</small></td><td><button class="x" data-borrar="ops" data-id="${v.id}" aria-label="Borrar venta">Borrar</button></td></tr>`).join('') : '<tr><td colspan="7" class="g">Sin ventas todavía.</td></tr>';
   const ops = S.ops.filter(o => (!filtro().bro || o.broker === filtro().bro) && (!filtro().car || o.cartera === filtro().car)).slice().sort((a, b) => a.fecha < b.fecha ? 1 : -1);
-  $('tOps').innerHTML = ops.length ? ops.map(o => `<tr><td class="g">${fCorta(o.fecha)}</td><td class="g">${o.tipo === 'compra' ? 'Compra' : 'Venta'}</td><td class="g">${esc(o.especie)}</td><td>${nf(o.cantidad, o.cantidad % 1 ? 4 : 0)}</td><td>${o.moneda === 'USD' ? usd(o.precio) : plata(o.precio)}</td><td class="g">${esc(o.broker || '-')}</td><td class="g">${esc(o.cartera || '-')}</td><td><button class="x" data-borrar="ops" data-id="${o.id}" aria-label="Borrar operación">×</button></td></tr>`).join('') : '<tr><td colspan="8" class="g">Sin operaciones.</td></tr>';
+  $('tOps').innerHTML = ops.length ? ops.map(o => `<tr><td class="g">${fCorta(o.fecha)}</td><td class="g">${o.tipo === 'compra' ? 'Compra' : 'Venta'}</td><td class="g">${esc(o.especie)}</td><td>${nf(o.cantidad, o.cantidad % 1 ? 4 : 0)}</td><td>${o.moneda === 'USD' ? usd(o.precio) : plata(o.precio)}</td><td class="g">${esc(o.broker || '-')}</td><td class="g">${esc(o.cartera || '-')}</td><td><button class="x" data-borrar="ops" data-id="${o.id}" aria-label="Borrar operación">Borrar</button></td></tr>`).join('') : '<tr><td colspan="8" class="g">Sin operaciones.</td></tr>';
 }
 
 /* ── Formularios ── */
@@ -366,24 +404,33 @@ function err(id, l) { const e = $(id); e.hidden = !l.length; e.textContent = l.j
 function aviso(id, t) { $(id).textContent = t; setTimeout(() => { $(id).textContent = ''; }, 2500); }
 function catOpts() { opciones('mCat', $('mTipo').value === 'ingreso' ? CAT_I : CAT_G); }
 $('mTipo').addEventListener('change', catOpts);
-$('bMov').addEventListener('click', () => { const monto = num($('mMonto').value), f = $('mFecha').value, e = [];
+$('bMov').addEventListener('click', () => { dejarEjemplo(); const monto = num($('mMonto').value), f = $('mFecha').value, e = [];
   if (!(monto > 0)) e.push('Ingresá el monto.'); else if (monto > 1e11) e.push('Revisá el monto: es demasiado grande.'); if (!f) e.push('Elegí la fecha.'); marcar('mMonto', !(monto > 0 && monto <= 1e11)); err('errMov', e); if (e.length) return;
   S.movs.push({ id: uid(), tipo: $('mTipo').value, fecha: f, cat: $('mCat').value, det: $('mDet').value.trim(), monto }); guardar();
   $('mMonto').value = ''; $('mDet').value = ''; $('mesGas').value = mesDe(f); todo(); aviso('okMov', 'Movimiento agregado'); });
-$('bTar').addEventListener('click', () => { const n = $('tNom').value.trim(), c = num($('tCie').value), v = num($('tVen').value), e = [];
+$('bTar').addEventListener('click', () => { dejarEjemplo(); const n = $('tNom').value.trim(), c = num($('tCie').value), v = num($('tVen').value), e = [];
   if (!n) e.push('Poné un nombre.'); if (!(Number.isInteger(c) && c >= 1 && c <= 31)) e.push('El día de cierre va de 1 a 31.'); if (!(Number.isInteger(v) && v >= 1 && v <= 31)) e.push('El día de vencimiento va de 1 a 31.');
   err('errTar', e); if (e.length) return; S.tarjetas.push({ id: uid(), nombre: n, cierre: c, vence: v }); guardar(); $('tNom').value = ''; $('altaTar').open = false; todo(); });
-$('bCon').addEventListener('click', () => { const monto = num($('cMonto').value), n = num($('cCuo').value), f = $('cFecha').value, e = [];
+$('bCon').addEventListener('click', () => { dejarEjemplo(); const monto = num($('cMonto').value), n = num($('cCuo').value), f = $('cFecha').value, e = [];
   if (!S.tarjetas.length) e.push('Primero agregá una tarjeta.'); if (!(monto > 0)) e.push('Ingresá el monto total.'); else if (monto > 1e11) e.push('Revisá el monto: es demasiado grande.'); if (!(Number.isInteger(n) && n >= 1 && n <= 60)) e.push('Las cuotas van de 1 a 60.'); if (!f) e.push('Elegí la fecha.');
   err('errCon', e); if (e.length) return; S.consumos.push({ id: uid(), tarjeta: $('cTar').value, fecha: f, monto, cuotas: n, cat: $('cCat').value, det: $('cDet').value.trim() }); guardar();
   $('cMonto').value = ''; $('cDet').value = ''; $('cCuo').value = '1'; todo(); aviso('okCon', 'Compra agregada'); });
 $('oCla').addEventListener('change', () => { const c = $('oCla').value; $('oPreAy').textContent = CADA100[c] ? 'Precio cada 100 nominales, como figura en el broker' : c === 'cripto' ? 'Por unidad; en cripto suele ser en dólares' : 'Por unidad, en la moneda que elijas'; if (c === 'cripto') $('oMon').value = 'USD'; });
-$('bOp').addEventListener('click', async () => { const esp = $('oEsp').value.trim().toUpperCase(), q = num($('oCan').value), p = num($('oPre').value), com = num($('oCom').value) || 0, f = $('oFecha').value, e = [];
+$('bOp').addEventListener('click', async () => { dejarEjemplo(); const esp = $('oEsp').value.trim().toUpperCase(), q = num($('oCan').value), p = num($('oPre').value), com = num($('oCom').value) || 0, f = $('oFecha').value, e = [];
   if (!esp) e.push('Poné la especie.'); if (!(q > 0)) e.push('Ingresá la cantidad.'); else if (q > 1e10) e.push('Revisá la cantidad: es demasiado grande.'); if (!(p > 0)) e.push('Ingresá el precio.'); else if (p > 1e9) e.push('Revisá el precio: es demasiado grande.'); if (!f) e.push('Elegí la fecha.'); if (f > hoyIso()) e.push('La fecha no puede ser futura.');
   ['oEsp', 'oCan', 'oPre'].forEach((id, i) => marcar(id, [!esp, !(q > 0), !(p > 0)][i])); err('errOp', e); if (e.length) return;
   S.ops.push({ id: uid(), tipo: $('oTipo').value, fecha: f, clase: $('oCla').value, especie: esp, cantidad: q, precio: p, moneda: $('oMon').value, comision: com, broker: $('oBro').value.trim(), cartera: $('oCar').value.trim() || 'General' });
   guardar(); $('oEsp').value = ''; $('oCan').value = ''; $('oPre').value = ''; $('oCom').value = '0'; aviso('okOp', 'Operación agregada'); await actualizarPrecios(false); });
-document.addEventListener('click', e => { const b = e.target.closest('[data-borrar]'); if (!b) return; const l = b.dataset.borrar; S[l] = S[l].filter(x => x.id !== b.dataset.id); if (l === 'tarjetas') S.consumos = S.consumos.filter(c => c.tarjeta !== b.dataset.id); guardar(); todo(); });
+const QUE = { movs: 'el movimiento', consumos: 'la compra', ops: 'la operación', tarjetas: 'la tarjeta' };
+document.addEventListener('click', e => { const b = e.target.closest('[data-borrar]'); if (!b) return; const l = b.dataset.borrar, id = b.dataset.id;
+  if (l === 'tarjetas') { const n = S.consumos.filter(c => c.tarjeta === id).length; if (n && !confirm('Esta tarjeta tiene ' + n + (n === 1 ? ' compra cargada' : ' compras cargadas') + '. Si la borrás, se borran también. ¿Seguimos?')) return; }
+  cambiar('Se borró ' + QUE[l] + '.', () => { S[l] = S[l].filter(x => x.id !== id); if (l === 'tarjetas') S.consumos = S.consumos.filter(c => c.tarjeta !== id); }); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-borrar-esp]'); if (!b) return; const esp = b.dataset.borrarEsp, f = filtro();
+  const sel = o => o.especie === esp && (!f.bro || o.broker === f.bro) && (!f.car || o.cartera === f.car), n = S.ops.filter(sel).length;
+  if (!confirm((n === 1 ? 'Se va a borrar la operación' : 'Se van a borrar las ' + n + ' operaciones') + ' de ' + esp + '. ¿Seguimos?')) return;
+  cambiar('Se borró ' + esp + '.', () => { S.ops = S.ops.filter(o => !sel(o)); delete S.manual[esp]; }); });
+document.addEventListener('change', e => { const i = e.target.closest('[data-tar]'); if (!i) return; const t = S.tarjetas.find(x => x.id === i.dataset.tar), v = num(i.value);
+  if (!t) return; if (Number.isInteger(v) && v >= 1 && v <= 31) { t[i.dataset.campo] = v; guardar(); todo(); } else { i.value = t[i.dataset.campo]; aviso2('El día va de 1 a 31.'); } });
 document.addEventListener('change', e => { const i = e.target.closest('[data-manual]'); if (!i) return; const v = num(i.value); if (v > 0) S.manual[i.dataset.manual] = { p: v, fecha: hoyIso() }; else delete S.manual[i.dataset.manual]; guardar(); todo(); });
 ['mesRes', 'mesGas', 'fBro', 'fCar'].forEach(id => $(id).addEventListener('change', todo));
 $('bPre').addEventListener('click', () => actualizarPrecios(true));
@@ -394,10 +441,117 @@ const tabs = [...document.querySelectorAll('[role=tab]')];
 function abrir(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }); todo(); }
 tabs.forEach((t, i) => { t.addEventListener('click', () => abrir(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); abrir(n); } }); });
 
+
+/* ── Borrar, deshacer y el ejemplo ── */
+const vacio = () => ({ movs: [], tarjetas: [], consumos: [], ops: [], manual: {} });
+const hayDatos = () => !!(S.movs.length || S.tarjetas.length || S.consumos.length || S.ops.length);
+function msg(html, mal) { const m = $('msgDatos'); m.innerHTML = html; m.classList.toggle('mal', !!mal); m.hidden = false; }
+let tToast;
+function toast(texto, alDeshacer) { $('toastTxt').textContent = texto; const b = $('toastDeshacer'); b.hidden = !alDeshacer; b.onclick = () => { $('toast').hidden = true; alDeshacer(); };
+  $('toast').hidden = false; clearTimeout(tToast); tToast = setTimeout(() => { $('toast').hidden = true; }, alDeshacer ? 8000 : 3500); }
+const aviso2 = t => toast(t);
+function deshacer(texto, antes) { toast(texto, () => { S = JSON.parse(antes); guardar(); todo(); actualizarPrecios(false); }); }
+/* hace un cambio y deja deshacerlo */
+function cambiar(texto, fn) { const antes = JSON.stringify(S); fn(); guardar(); todo(); deshacer(texto, antes); }
+function dejarEjemplo() { if (!S.ejemplo) return;
+  if (confirm('Estás viendo datos de ejemplo. ¿Los borramos para que quede sólo lo tuyo?\n\nAceptar: borra el ejemplo.\nCancelar: lo tuyo se suma al ejemplo.')) { S = vacio(); guardar(); todo(); } else { S.ejemplo = false; guardar(); todo(); } }
+$('bSalirEj').addEventListener('click', () => cambiar('Se borró el ejemplo.', () => { S = vacio(); }));
+$('bBorrarTodo').addEventListener('click', () => { if (!hayDatos()) { toast('No hay datos cargados.'); return; }
+  if (!confirm('Se van a borrar todos tus gastos, tarjetas e inversiones de este navegador. Si querés conservarlos, primero tocá Guardar copia. ¿Seguimos?')) return;
+  cambiar('Se borraron todos tus datos.', () => { S = vacio(); }); });
+/* Enter en un campo = tocar el botón de su formulario */
+document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.target.closest('td')) return; const c = e.target.closest('.card,details.alta'); const b = c && c.querySelector('.form-pie .btn.pri'); if (b) { e.preventDefault(); b.click(); } });
+
+/* ── Planillas (Excel, Google Sheets o .csv) ── */
+const MODELOS = {
+  gastos: [['Fecha', 'Tipo', 'Categoría', 'Detalle', 'Monto'], ['01/12/2026', 'Ingreso', 'Sueldo', 'Sueldo de noviembre', '1.500.000'], ['05/12/2026', 'Gasto', 'Supermercado', 'Compra del mes', '250.000']],
+  tarjetas: [['Fecha', 'Tarjeta', 'Detalle', 'Categoría', 'Monto total', 'Cuotas', 'Día de cierre', 'Día de vencimiento'], ['10/11/2026', 'Visa Galicia', 'Heladera', 'Otros', '1.200.000', '6', '25', '5'], ['02/12/2026', 'Visa Galicia', 'Zapatillas', 'Ropa', '180.000', '3', '25', '5']],
+  inversiones: [['Fecha', 'Operación', 'Tipo de activo', 'Especie', 'Cantidad', 'Precio', 'Moneda', 'Comisión', 'Broker', 'Cartera'], ['15/10/2026', 'Compra', 'CEDEAR', 'AAPL', '10', '18.500', 'Pesos', '0', 'PPI', 'Largo plazo'], ['20/11/2026', 'Compra', 'Cripto', 'BTC', '0,01', '95.000', 'Dólares', '0', 'Binance', 'Cripto']]
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-modelo]'); if (!b) return; const k = b.dataset.modelo;
+  const csv = '﻿' + MODELOS[k].map(f => f.join(';')).join('\r\n') + '\r\n', a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'modelo-' + k + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  msg('<b>Se descargó el modelo de ' + k + '.</b> Abrilo con Excel o Google Sheets, borrá las filas de ejemplo y completá con lo tuyo sin cambiar los títulos. Después subilo con <b>Cargar planilla</b>. Podés guardarlo como .xlsx o dejarlo en .csv.'); });
+
+const norm = t => String(t == null ? '' : t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+function leerCsv(txt) { txt = txt.replace(/^﻿/, ''); const l0 = txt.split(/\r?\n/)[0] || '', sep = [';', '\t', ','].sort((a, b) => l0.split(b).length - l0.split(a).length)[0];
+  const filas = []; let f = [], c = '', q = false;
+  for (let i = 0; i < txt.length; i++) { const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { f.push(c); c = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && txt[i + 1] === '\n') i++; f.push(c); filas.push(f); f = []; c = ''; } else c += ch; }
+  if (c || f.length) { f.push(c); filas.push(f); } return filas; }
+/* .xlsx: es un .zip con XML adentro; se abre con lo que trae el navegador */
+async function leerXlsx(buf) {
+  const dv = new DataView(buf), td = new TextDecoder(); let e = buf.byteLength - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip');
+  const n = dv.getUint16(e + 10, true), arch = {}; let p = dv.getUint32(e + 16, true);
+  for (let i = 0; i < n; i++) { const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    arch[td.decode(new Uint8Array(buf, p + 46, nl))] = { met: dv.getUint16(p + 10, true), tam: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) }; p += 46 + nl + xl + cl; }
+  const abrir = async nom => { const a = arch[nom]; if (!a) return null; const ini = a.off + 30 + dv.getUint16(a.off + 26, true) + dv.getUint16(a.off + 28, true), d = new Uint8Array(buf, ini, a.tam);
+    if (a.met === 0) return td.decode(d); return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); };
+  const xml = t => new DOMParser().parseFromString(t, 'application/xml'), tags = (d, t) => [...d.getElementsByTagNameNS('*', t)];
+  const ss = await abrir('xl/sharedStrings.xml'), comp = ss ? tags(xml(ss), 'si').map(si => tags(si, 't').map(x => x.textContent).join('')) : [];
+  const hoja = Object.keys(arch).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)))[0];
+  if (!hoja) throw new Error('hoja');
+  const filas = []; tags(xml(await abrir(hoja)), 'row').forEach((r, k) => { const f = [];
+    tags(r, 'c').forEach(c => { const ref = c.getAttribute('r') || '', letras = (ref.match(/^[A-Z]+/) || [''])[0]; let col = 0; for (const ch of letras) col = col * 26 + ch.charCodeAt(0) - 64; col = letras ? col - 1 : f.length;
+      const t = c.getAttribute('t'), v = tags(c, 'v')[0]; let val = '';
+      if (t === 's') val = comp[+(v && v.textContent)] || ''; else if (t === 'inlineStr') val = tags(c, 't').map(x => x.textContent).join(''); else if (v) val = (t === 'str' || t === 'b' || t === 'e') ? v.textContent : Number(v.textContent);
+      f[col] = val; });
+    for (let i = 0; i < f.length; i++) if (f[i] === undefined) f[i] = ''; filas[(+r.getAttribute('r') || k + 1) - 1] = f; });
+  for (let i = 0; i < filas.length; i++) if (!filas[i]) filas[i] = []; return filas; }
+
+function fechaDe(v) { if (typeof v === 'number' && v > 20000 && v < 80000) return new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5).toISOString().slice(0, 10);
+  const t = String(v).trim(); let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return iso(+m[1], +m[2], +m[3]);
+  m = t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/); if (m) return iso(m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]); return null; }
+function iso(a, m, d) { const x = new Date(Date.UTC(a, m - 1, d)); return x.getUTCFullYear() === a && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? x.toISOString().slice(0, 10) : null; }
+const numDe = v => typeof v === 'number' ? v : num(v);
+const busca = (lista, txt, otro) => lista.find(x => norm(x) === norm(txt)) || otro;
+const CLASE_DE = t => { t = norm(t); return /cedear/.test(t) ? 'cedear' : /accion/.test(t) ? 'accion' : /^on$|obligacion/.test(t) ? 'on' : /bono/.test(t) ? 'bono' : /letra|lecap|lete/.test(t) ? 'letra' : /cripto/.test(t) ? 'cripto' : /fci|fondo/.test(t) ? 'fci' : 'otro'; };
+
+function importar(filas) {
+  const hi = filas.slice(0, 15).findIndex(f => f.some(c => norm(c) === 'fecha')); if (hi < 0) throw new Error('No encontramos la fila de títulos (tiene que haber una columna llamada Fecha).');
+  const H = filas[hi].map(norm), col = (...ns) => { for (const n of ns) { const i = H.indexOf(n); if (i >= 0) return i; } return -1; };
+  const tipo = col('especie', 'ticker') >= 0 ? 'inversiones' : col('tarjeta') >= 0 ? 'tarjetas' : col('monto', 'importe') >= 0 ? 'gastos' : null;
+  if (!tipo) throw new Error('No reconocimos la planilla. Usá uno de los modelos sin cambiar los títulos de las columnas.');
+  const malas = [], nuevos = { movs: [], tarjetas: [], consumos: [], ops: [] }, avisos = [];
+  const v = (f, i) => i >= 0 && f[i] != null ? f[i] : '';
+  filas.slice(hi + 1).forEach((f, k) => { if (!f.some(c => String(c).trim() !== '')) return; const nf_ = hi + k + 2, e = [], fecha = fechaDe(v(f, col('fecha', 'fecha de compra')));
+    if (!fecha) e.push('la fecha'); 
+    if (tipo === 'gastos') { const monto = Math.abs(numDe(v(f, col('monto', 'importe')))), ing = /ingreso/.test(norm(v(f, col('tipo')))); if (!(monto > 0)) e.push('el monto');
+      if (!e.length) nuevos.movs.push({ id: uid(), tipo: ing ? 'ingreso' : 'gasto', fecha, cat: busca(ing ? CAT_I : CAT_G, v(f, col('categoria')), ing ? 'Otros ingresos' : 'Otros'), det: String(v(f, col('detalle', 'descripcion', 'concepto'))).trim(), monto }); }
+    else if (tipo === 'tarjetas') { const nom = String(v(f, col('tarjeta'))).trim(), monto = numDe(v(f, col('monto total', 'monto', 'importe'))), cu = v(f, col('cuotas')) === '' ? 1 : numDe(v(f, col('cuotas')));
+      if (!nom) e.push('la tarjeta'); if (!(monto > 0)) e.push('el monto'); if (!(Number.isInteger(cu) && cu >= 1 && cu <= 60)) e.push('las cuotas (de 1 a 60)');
+      if (!e.length) { let t = S.tarjetas.concat(nuevos.tarjetas).find(x => norm(x.nombre) === norm(nom));
+        if (!t) { const ci = numDe(v(f, col('dia de cierre', 'cierre'))), ve = numDe(v(f, col('dia de vencimiento', 'vencimiento'))), ok = d => Number.isInteger(d) && d >= 1 && d <= 31;
+          t = { id: uid(), nombre: nom, cierre: ok(ci) ? ci : 25, vence: ok(ve) ? ve : 5 }; nuevos.tarjetas.push(t); if (!ok(ci) || !ok(ve)) avisos.push('La tarjeta ' + nom + ' se creó con cierre el ' + t.cierre + ' y vencimiento el ' + t.vence + '. Si no son esos días, cambialos en la pestaña Tarjetas.'); }
+        nuevos.consumos.push({ id: uid(), tarjeta: t.id, fecha, monto, cuotas: cu, cat: busca(CAT_G, v(f, col('categoria')), 'Otros'), det: String(v(f, col('detalle', 'descripcion'))).trim() }); } }
+    else { const esp = String(v(f, col('especie', 'ticker'))).trim().toUpperCase(), q = numDe(v(f, col('cantidad'))), pr = numDe(v(f, col('precio', 'precio por unidad'))), cla = CLASE_DE(v(f, col('tipo de activo', 'activo', 'clase')));
+      if (!esp) e.push('la especie'); if (!(q > 0)) e.push('la cantidad'); if (!(pr > 0)) e.push('el precio'); if (fecha && fecha > hoyIso()) e.push('la fecha (no puede ser futura)');
+      if (!e.length) nuevos.ops.push({ id: uid(), tipo: /venta|vend/.test(norm(v(f, col('operacion', 'tipo de operacion')))) ? 'venta' : 'compra', fecha, clase: cla, especie: esp, cantidad: q, precio: pr,
+        moneda: /dol|usd|u\$s|us\$/.test(norm(v(f, col('moneda')))) || (cla === 'cripto' && !norm(v(f, col('moneda')))) ? 'USD' : 'ARS', comision: Math.abs(numDe(v(f, col('comision', 'comision y gastos')))) || 0,
+        broker: String(v(f, col('broker', 'plataforma'))).trim(), cartera: String(v(f, col('cartera'))).trim() || 'General' }); }
+    if (e.length) malas.push('Fila ' + nf_ + ': revisá ' + e.join(', ') + '.'); });
+  return { tipo, nuevos, malas, avisos }; }
+
+$('fPla').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { if (/\.json$/i.test(f.name)) throw new Error('Ese archivo es una copia de seguridad. Se sube con el botón Recuperar copia.');
+    if (/\.xls$/i.test(f.name)) throw new Error('Ese es un formato viejo de Excel (.xls). Abrilo en Excel y guardalo como .xlsx o .csv.');
+    const filas = /\.xlsx$/i.test(f.name) ? await leerXlsx(await f.arrayBuffer()) : leerCsv(await f.text()), r = importar(filas), N = r.nuevos;
+    const total = N.movs.length + N.consumos.length + N.ops.length;
+    if (!total) throw new Error('No encontramos filas para cargar.' + (r.malas.length ? ' ' + r.malas.slice(0, 5).join(' ') : ''));
+    dejarEjemplo(); const antes = JSON.stringify(S);
+    S.movs = S.movs.concat(N.movs); S.tarjetas = S.tarjetas.concat(N.tarjetas); S.consumos = S.consumos.concat(N.consumos); S.ops = S.ops.concat(N.ops); guardar();
+    const que = { gastos: [N.movs.length, 'movimiento', 'movimientos', 'tab-gas'], tarjetas: [N.consumos.length, 'compra con tarjeta', 'compras con tarjeta', 'tab-tar'], inversiones: [N.ops.length, 'operación', 'operaciones', 'tab-inv'] }[r.tipo];
+    msg('<b>Se cargaron ' + que[0] + ' ' + (que[0] === 1 ? que[1] : que[2]) + '.</b>' + (r.malas.length ? ' ' + r.malas.length + (r.malas.length === 1 ? ' fila no se cargó' : ' filas no se cargaron') + ':<ul>' + r.malas.slice(0, 8).map(x => '<li>' + esc(x) + '</li>').join('') + (r.malas.length > 8 ? '<li>y ' + (r.malas.length - 8) + ' más.</li>' : '') + '</ul>' : '') + (r.avisos.length ? '<ul>' + r.avisos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : ''), !!r.malas.length);
+    deshacer('Se cargó la planilla.', antes);
+    if (r.tipo === 'gastos') { const ult = N.movs.map(m => m.fecha).sort().pop(); $('mesGas').value = mesDe(ult); $('mesRes').value = mesDe(ult); }
+    abrir($(que[3])); if (r.tipo === 'inversiones') await actualizarPrecios(false);
+  } catch (x) { msg('<b>No se pudo cargar la planilla.</b> ' + esc(x && x.message && !/^(zip|hoja)$/.test(x.message) ? x.message : 'Revisá que sea un archivo .xlsx o .csv de Excel o Google Sheets.'), true); } });
+
 /* Copia de seguridad */
 $('bExp').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'mis-finanzas-' + hoyIso() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
-$('fImp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.ops) || !Array.isArray(d.movs)) throw 0; S = Object.assign({ movs: [], tarjetas: [], consumos: [], ops: [], manual: {} }, d); guardar(); await actualizarPrecios(false); } catch (x) { $('aviso').querySelector('div').innerHTML = '<b>Ese archivo no es una copia de Mis finanzas.</b> Elegí el archivo .json que descargaste desde acá.'; } e.target.value = ''; });
-$('bEj').addEventListener('click', async () => { if ((S.ops.length || S.movs.length) && !window.confirm('El ejemplo reemplaza lo que cargaste en este navegador. Si querés conservarlo, primero descargá una copia. ¿Seguimos?')) return;
+$('fImp').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.ops) || !Array.isArray(d.movs)) throw 0; if (hayDatos() && !confirm('La copia reemplaza lo que tenés cargado ahora en este navegador. ¿Seguimos?')) { e.target.value = ''; return; } const antes = JSON.stringify(S); S = Object.assign(vacio(), d); guardar(); msg('<b>Listo: se recuperó tu copia.</b>'); deshacer('Se recuperó la copia.', antes); await actualizarPrecios(false); } catch (x) { msg(/\.(xlsx|csv)$/i.test(f.name) ? '<b>Ese archivo es una planilla.</b> Las planillas se suben con el botón <b>Cargar planilla</b>. <b>Recuperar copia</b> es sólo para el archivo .json que se descarga con <b>Guardar copia</b>.' : '<b>Ese archivo no es una copia de Mis finanzas.</b> Elegí el archivo .json que se descargó con <b>Guardar copia</b>.', true); } e.target.value = ''; });
+$('bEj').addEventListener('click', async () => { if (!S.ejemplo && hayDatos() && !window.confirm('El ejemplo reemplaza lo que cargaste en este navegador. Si querés conservarlo, primero descargá una copia. ¿Seguimos?')) return;
   const m = mesDe(hoyIso()), d = n => m + '-' + String(n).padStart(2, '0'), ant = k => sumMes(m, -k) + '-10';
   const tv = uid(), tm = uid(), bEj = $('bEj'), txt = bEj.textContent; bEj.disabled = true; bEj.textContent = 'Buscando precios reales…';
   const ops = [['compra', 10, 'cedear', 'SPY', 40, 'ARS', 'PPI', 'Largo plazo'], ['compra', 8, 'cedear', 'AAPL', 60, 'ARS', 'PPI', 'Largo plazo'], ['compra', 6, 'cedear', 'MELI', 25, 'ARS', 'PPI', 'Largo plazo'],
@@ -408,15 +562,16 @@ $('bEj').addEventListener('click', async () => { if ((S.ops.length || S.movs.len
   bEj.disabled = false; bEj.textContent = txt;
   const reales = ops.map((o, i) => res[i].status === 'fulfilled' && res[i].value > 0 ? { id: uid(), tipo: o[0], fecha: ant(o[1]), clase: o[2], especie: o[3], cantidad: o[4], precio: res[i].value, moneda: o[5], comision: 0, broker: o[6], cartera: o[7], ajustado: true /* el ejemplo ya usa precios ajustados por splits */ } : null)
     .filter(o => o && (o.clase !== 'fci' || hoyFci)).filter((o, i, l) => o.tipo === 'compra' || l.some(x => x.tipo === 'compra' && x.especie === o.especie));
-  if (!reales.length) { $('aviso').querySelector('div').innerHTML = '<b>Para armar el ejemplo hacen falta los precios reales de cada fecha, y no pudimos traerlos.</b> Revisá la conexión y probá de nuevo.'; return; }
+  if (!reales.length) { msg('<b>Para armar el ejemplo hacen falta los precios reales de cada fecha, y no pudimos traerlos.</b> Revisá la conexión y probá de nuevo.', true); return; }
   S = { manual: hoyFci ? { 'FIMA PREMIUM': { p: hoyFci, fecha: hoyIso() } } : {}, tarjetas: [{ id: tv, nombre: 'Visa', cierre: 25, vence: 5 }, { id: tm, nombre: 'Mastercard', cierre: 20, vence: 2 }],
     movs: [{ id: uid(), tipo: 'ingreso', fecha: d(1), cat: 'Sueldo', det: 'Sueldo', monto: 2400000 }, { id: uid(), tipo: 'gasto', fecha: d(2), cat: 'Vivienda y alquiler', det: 'Alquiler', monto: 650000 }, { id: uid(), tipo: 'gasto', fecha: d(4), cat: 'Supermercado', det: 'Súper', monto: 320000 }, { id: uid(), tipo: 'gasto', fecha: d(8), cat: 'Servicios', det: 'Luz, gas e internet', monto: 145000 }, { id: uid(), tipo: 'gasto', fecha: d(12), cat: 'Transporte', det: 'Nafta', monto: 110000 }],
     consumos: [{ id: uid(), tarjeta: tv, fecha: ant(2), monto: 1200000, cuotas: 6, cat: 'Otros', det: 'Heladera' }, { id: uid(), tarjeta: tm, fecha: ant(1), monto: 180000, cuotas: 3, cat: 'Ropa', det: 'Zapatillas' }, { id: uid(), tarjeta: tv, fecha: ant(1), monto: 95000, cuotas: 1, cat: 'Salidas y comida', det: 'Cena' }],
-    ops: reales };
-  guardar(); await actualizarPrecios(false); });
+    ops: reales, ejemplo: true };
+  guardar(); $('guia').open = false; await actualizarPrecios(false); });
 
 /* Inicio */
 cargar(); const H = hoyIso(); $('mesRes').value = $('mesGas').value = mesDe(H); ['mFecha', 'cFecha', 'oFecha'].forEach(id => $(id).value = H); catOpts(); opciones('cCat', CAT_G);
+if (!hayDatos()) $('guia').open = true;
 todo(); actualizarPrecios(false);
 '''
 

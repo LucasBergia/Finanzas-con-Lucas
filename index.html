@@ -170,7 +170,7 @@
 </style><script id="fcl-version">
 /* Recarga sola cuando se publica una versión nueva, sin perder lo cargado (ver _herramientas/version.py) */
 (function () {
-  var V = 'becf18692e68', U = 'version.json', K = 'fcl-campos:' + location.pathname, ultimaTecla = 0;
+  var V = 'f165e76a9544', U = 'version.json', K = 'fcl-campos:' + location.pathname, ultimaTecla = 0;
   if (!/^https?:$/.test(location.protocol)) return;
   addEventListener('input', function () { ultimaTecla = Date.now(); }, true);
   function grupoActivo(g) { var hs = Array.prototype.slice.call(g.children); for (var i = 0; i < hs.length; i++) if (hs[i].getAttribute('aria-pressed') === 'true' || hs[i].classList.contains('active')) return i; return -1; }
