@@ -328,10 +328,10 @@ pagina('prestamo-fijo-vs-uva', 'Préstamo: cuota fija o UVA', 'Cuál sale más b
  r"""
 /* Datos de referencia. La inflación mensual se actualiza sola desde la serie de INDEC; estos valores quedan de respaldo.
    La expectativa del mercado (REM) se trae de la API del Banco Central (variable 29); estos valores quedan de respaldo. */
-const RESPALDO = { hasta: '2026-10-31', serie: [2.5, 2.8, 2.9, 2.9, 3.4, 2.6, 2.1, 1.9, 2.1, 1.7, 1.9, 2.2] };
-let REM = { anual12: 21.8, relevamiento: 'octubre de 2026', enVivo: false };
+const RESPALDO = { hasta: '2026-11-30', serie: [2.8, 2.9, 2.9, 3.4, 2.6, 2.1, 1.9, 2.1, 1.7, 1.9, 2.2, 1.5] };
+let REM = { anual12: 23.5, relevamiento: 'noviembre de 2026', enVivo: false };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-let INDEC = { mensual: RESPALDO.serie[11] / 100, anual: RESPALDO.serie.reduce((a, v) => a * (1 + v / 100), 1) - 1, mes: 'octubre de 2026', enVivo: false };
+let INDEC = { mensual: RESPALDO.serie[11] / 100, anual: RESPALDO.serie.reduce((a, v) => a * (1 + v / 100), 1) - 1, mes: 'noviembre de 2026', enVivo: false };
 const aMensual = anual => Math.pow(1 + anual, 1 / 12) - 1;
 const frances = (p, i, n) => i > 0 ? p * i / (1 - Math.pow(1 + i, -n)) : p / n;
 /* Pagos en la unidad del préstamo (pesos o UVA). ivaInt sólo se usa cuando falta el CFT. */
